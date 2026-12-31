@@ -1,0 +1,166 @@
+{
+  "updated_at": "2026-12-01T03:00:00-05:00",
+  "days": 20,
+  "symbol_days": 2989,
+  "live_setups": [
+    "PMH_BREAK"
+  ],
+  "exit_by_setup": {
+    "PMH_BREAK": "C_thirds50_100_trail10",
+    "GAP_PMH": "C_thirds50_100_trail10"
+  },
+  "live_exit": "C_thirds50_100_trail10",
+  "robust": {
+    "PMH_BREAK": false
+  },
+  "stats": {
+    "PMH_BREAK": {
+      "exit": "C_thirds50_100_trail10",
+      "trades": 16,
+      "total": 90.1,
+      "PF": 1.91,
+      "maxDD": -88.28,
+      "H1": 174.5,
+      "H2": -84.4,
+      "ex_best": 19.0
+    }
+  },
+  "rules": {
+    "chase_cap": null,
+    "chase_mode": "skip",
+    "stop_mode": "intrabar",
+    "disaster_pct": 0.25,
+    "reentry": false,
+    "max_losses_day": 1,
+    "close_stop_setups": [
+      "PMH_BREAK",
+      "GAP_PMH",
+      "GAP_RUN"
+    ],
+    "after_loss_min_up": null,
+    "rotate_min_up": null,
+    "last_entry": "15:45",
+    "sec_skip": true,
+    "fill_mode": "pess",
+    "fill_slip": 0.005,
+    "fill_slip_ticks": 0,
+    "chase_cap_r": null,
+    "sizing": "review"
+  },
+  "alert_only": [
+    "HOD_3X",
+    "GAP_FLAG",
+    "GAP_RUN",
+    "GAP_PMH"
+  ],
+  "rule": "FROZEN 2026-12-01 (review plan): PMH_BREAK + C_thirds50_100_trail10 only; PAPER sizing 0.5% risk; fail-closed entry gates; pessimistic fills. Earlier rule: single setups with total>0 and still >0 without the best trade (>=8 trades) at $100 full buying power.",
+  "book_setups": [
+    "PMH_BREAK"
+  ],
+  "book_stats": {
+    "trades": 16,
+    "win%": 43.8,
+    "total": 90.1,
+    "PF": 1.91,
+    "maxDD": -88.28,
+    "H1": 174.5,
+    "H2": -84.4,
+    "ex_best": 19.0
+  },
+  "gapper": {
+    "updated": "2026-11-18",
+    "status": "GAP_FLAG + GAP_RUN + GAP_PMH alert-only (2026-12-01 review plan: GAP_PMH is pre-registered hypothesis H-002, not in the frozen paper book)",
+    "cfg": {
+      "enabled": true,
+      "flag_gap": 0.5,
+      "mega_gap": 1.0,
+      "min_pm_bars": 3,
+      "alert_setups": [
+        "GAP_PMH",
+        "GAP_RUN"
+      ],
+      "scan_until": "09:45"
+    },
+    "G": {
+      "gap_min": 0.4,
+      "pmh_gap_min": 1.0,
+      "run_up": 0.3,
+      "run_end": "11:00",
+      "stop_lb": 10,
+      "pc_min": 0.5,
+      "pc_max": 10.0,
+      "px_max": 60.0,
+      "min_cum_d": 300000,
+      "win_end": "10:30"
+    }
+  },
+  "sec_filter": {
+    "added": "2026-12-01",
+    "module": "penny/sec_filter.py",
+    "rule": "skip tender-offer / fixed-price-deal gaps (common-stock SC TO/14D-9, 8-K/6-K target language); dilution = alert caution only",
+    "backtest": "penny/sec_filter_backtest_2026-12-01.json"
+  },
+  "fills": {
+    "added": "2026-12-01",
+    "rule": "honest fills: entry=min(max(trigger,open),high)+0.5%; stop=max(min(stop,open),low)-0.5%; +50/+100% scales at the limit; EOD close-0.5%",
+    "old_model_same_data": {
+      "trades": 16,
+      "total": 48.29,
+      "PF": 1.4,
+      "H1": 152.15,
+      "H2": -103.86,
+      "ex_best": -18.62
+    },
+    "research": "penny/fills/RESULTS_2026-12-01.md"
+  },
+  "fast_entry": {
+    "added": "2026-12-01",
+    "cmd": "cd /workspace/scan && .venv/bin/python penny_runner.py fast --loop --until 11:00",
+    "note": "1-min PAPER entry loop for the book setups; research: 1m entry +$90.10 vs 5m routine timing -$186.10 (honest fills, 20d, $100)",
+    "chase_cap_r": "tested 0.10/0.15/0.25/0.35: none better than no cap -> not wired"
+  },
+  "research_exclude": [
+    "HOD_3X"
+  ],
+  "frozen": {
+    "since": "2026-12-01",
+    "setups": [
+      "PMH_BREAK"
+    ],
+    "exit": "C_thirds50_100_trail10",
+    "spec": "penny/FROZEN_RULES_PMH_BREAK_2026-12-01.md",
+    "rule": "PMH_BREAK signal + exit + rules are frozen until the review gates' sample is complete; nightly research logs results to penny/review/research_proposal_<day>.json and adds to the trial counter but never rewrites live_setups / exit_by_setup / rules. Every other idea goes to penny/review/hypotheses.csv."
+  },
+  "review_plan": {
+    "enabled": true,
+    "adopted": "2026-12-01",
+    "approved_by": "Rahul (\"Yes, apply the whole plan\")",
+    "doc": "penny/REVIEW_PLAN_2026-12-01.md",
+    "module": "lib/penny_review.py",
+    "cfg": {
+      "risk_pct": 0.005,
+      "max_risk_pct": 0.01,
+      "max_pos_pct": 0.25,
+      "max_dv5_pct": 0.01,
+      "pc_min": 1.0,
+      "pc_max": 10.0,
+      "gap_min": 0.15,
+      "pm_dollar_min": 1000000,
+      "max_spread_pct": 0.01,
+      "weekly_stop_r": -3.0,
+      "program_dd": 0.15
+    },
+    "fail_closed": [
+      "halt feed down/unknown",
+      "no usable live quote",
+      "premarket $ volume unavailable",
+      "SEC lookup failed"
+    ],
+    "gates_script": "penny/review/gate_check.py",
+    "signal_log": "/workspace/trading/penny_signal_log.csv",
+    "not_decided": [
+      "~$199/mo quote + delisted data (Rahul)",
+      "automated vs manual execution (Rahul)"
+    ]
+  }
+}

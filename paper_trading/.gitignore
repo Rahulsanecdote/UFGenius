@@ -1,0 +1,54 @@
+# Credentials
+.env
+.env.*
+*.env
+!.env.example
+*.pem
+*.key
+*credentials*.json
+secrets*.json
+
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+.venv*/
+venv/
+env/
+*.egg-info/
+
+# Runtime data, caches, and logs
+edgar_cache/
+alert_out/
+cache/
+*cache*/
+*.pkl
+*.pickle
+*.parquet
+*.db
+*.sqlite
+*.sqlite3
+logs/
+*.log
+*.out
+*.err
+*.lock
+*.bak*
+*.tmp
+.DS_Store
+
+scan/reported_*.json
+scan/run_*
+scan/journal_*.txt
+scan/bt_*.csv
+scan/latest*
+scan/fallback_movers_latest.*
+scan/regime_cache.json
+
+# Keep the published snapshot of the crypto paper book
+!/crypto_bot/logs/
+/crypto_bot/logs/*
+!/crypto_bot/logs/tier_books.json

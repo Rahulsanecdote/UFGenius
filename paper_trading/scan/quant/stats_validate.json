@@ -1,0 +1,93 @@
+{
+ "book_19": {
+  "n": 19,
+  "total": 160.18,
+  "mean": 8.43,
+  "sd": 25.89,
+  "mean_R": 0.471,
+  "ci95_mean_pnl": [
+   -2.29,
+   20.21
+  ],
+  "boot_p_mean_le_0": 0.0667,
+  "ci95_mean_R": [
+   -0.357,
+   1.325
+  ],
+  "ci95_20day_total_dayblock": [
+   -46.15,
+   380.23
+  ],
+  "dayblock_p_total_le_0": 0.0683,
+  "t_p": 0.0865,
+  "wilcoxon_p": 0.199,
+  "sign_p": 0.5,
+  "sharpe_per_trade": 0.327,
+  "skew": 0.69,
+  "kurt": 2.65,
+  "PSR_vs_0": 0.9375,
+  "mean_ex_best": 5.18,
+  "t_p_ex_best": 0.1691,
+  "min_n_for_p05_power80": 59,
+  "win_rate": 0.526
+ },
+ "all_pmh_signals": {
+  "n": 42,
+  "total": -49.77,
+  "mean": -1.18,
+  "sd": 21.3,
+  "mean_R": -0.151,
+  "ci95_mean_pnl": [
+   -7.23,
+   5.38
+  ],
+  "boot_p_mean_le_0": 0.6476,
+  "ci95_mean_R": [
+   -0.573,
+   0.318
+  ],
+  "ci95_20day_total_dayblock": [
+   -295.74,
+   195.26
+  ],
+  "dayblock_p_total_le_0": 0.6559,
+  "t_p": 0.6399,
+  "wilcoxon_p": 0.9473,
+  "sign_p": 0.9782,
+  "sharpe_per_trade": -0.055,
+  "skew": 1.29,
+  "kurt": 4.6,
+  "PSR_vs_0": 0.3665,
+  "mean_ex_best": -2.85,
+  "t_p_ex_best": 0.8334,
+  "min_n_for_p05_power80": null,
+  "win_rate": 0.357
+ },
+ "search": {
+  "variants_in_11_18_matrix": 60,
+  "penny_configs_tried_total": 337,
+  "gapper_configs_tried": 584,
+  "var_sharpe_across_variants": 0.0844,
+  "n_sr": 52,
+  "deflated_sharpe": {
+   "60": {
+    "SR0_expected_max": 0.681,
+    "DSR": 0.0482
+   },
+   "337": {
+    "SR0_expected_max": 0.852,
+    "DSR": 0.0069
+   },
+   "921": {
+    "SR0_expected_max": 0.939,
+    "DSR": 0.0021
+   }
+  },
+  "CSCV_PBO_total": 0.655,
+  "CSCV_PBO_sharpe": 0.341,
+  "median_logit": -0.911,
+  "IS_vs_OOS_slope": -0.728,
+  "mean_OOS_of_IS_best": -31.4,
+  "pmh_rank_in_matrix": 1
+ }
+}

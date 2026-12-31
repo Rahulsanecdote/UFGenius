@@ -1,0 +1,27 @@
+{
+ "n_all": 42,
+ "first_of_day": {
+  "n": 19,
+  "total": 158.35,
+  "mean": 8.33
+ },
+ "later": {
+  "n": 23,
+  "total": -208.12,
+  "mean": -9.05
+ },
+ "perm_p_first_better": 0.0158,
+ "days_with_multiple": 9,
+ "before_0945": {
+  "n": 29,
+  "total": 64.95
+ },
+ "after_0945": {
+  "n": 13,
+  "total": -114.72
+ },
+ "spearman_alert_minute_vs_pnl": [
+  -0.202,
+  0.199
+ ]
+}

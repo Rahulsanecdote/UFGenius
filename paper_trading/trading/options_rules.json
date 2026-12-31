@@ -1,0 +1,46 @@
+{
+  "updated_at": "2026-11-09T09:40:00-05:00",
+  "effective_date": "2026-11-09",
+  "paper_options_csv": "/workspace/trading/paper_options.csv",
+  "rules": {
+    "min_delta": 0.5,
+    "time_stop_minutes": 60,
+    "time_stop_min_underlying_r": 0.5,
+    "min_dte": 14,
+    "max_spread_pct": 5.0,
+    "require_positive_ev_book": true,
+    "max_delta": 0.6,
+    "max_premium_risk_pct_of_book": 2.0,
+    "max_entry_minutes_after_trigger": 15,
+    "no_buy_days_before_earnings": 3
+  },
+  "entry_gates": {
+    "min_abs_delta": 0.5,
+    "strike_selection": "Delta 0.50-0.60 only (ATM / slight ITM); reject OTM and deep ITM",
+    "min_dte": 14,
+    "max_bid_ask_spread_pct": 5.0,
+    "require_active_positive_ev_book": true,
+    "max_trades_per_underlying_per_day": 1,
+    "no_new_entries_after_et": "15:15",
+    "max_abs_delta": 0.6,
+    "max_premium_at_risk_pct_of_book": 2.0,
+    "if_premium_exceeds_cap": "Use a debit spread (buy 0.50-0.60 delta, sell further OTM same expiry) so max loss <= 2% of book; otherwise SKIP",
+    "max_entry_minutes_after_underlying_trigger": 15,
+    "no_buys_within_days_before_earnings": 3,
+    "account": "PAPER ONLY - never route options to Robinhood [REDACTED ACCOUNT] or any live account"
+  },
+  "exit_gates": {
+    "time_stop_minutes": 60,
+    "time_stop_min_underlying_r": 0.5,
+    "time_stop_action": "Exit immediately at 60 minutes if underlying has not progressed at least +0.5R in favor",
+    "partial_take_profit_underlying_r": 1.5,
+    "hard_stop_on_underlying_stop": true,
+    "hard_stop_max_option_loss_pct": 25.0,
+    "eod_flat_time_et": "15:50"
+  },
+  "lessons_from_oct_27": [
+    "NOK $8C (delta 0.34, OTM) and SOFI $30C lost -11.8% (-$8.00) on Oct 27 when underlying stalled after entry; delta >= 0.45 + 60m +0.5R time-stop prevents afternoon theta bleed."
+  ],
+  "paper_only": true,
+  "changes_2026_11_09": "Research 2026-11-09 (Rahul approved): delta 0.50-0.60, DTE>=14, spread<5%, premium risk <=2% of book else debit spread/skip, enter within 15m of trigger, no buys within 3d before earnings. Paper only. Note: with all stock books paused/negative-EV, require_active_positive_ev_book means few or no option entries will qualify."
+}

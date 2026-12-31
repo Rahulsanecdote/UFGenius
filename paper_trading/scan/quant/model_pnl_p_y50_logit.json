@@ -1,0 +1,96 @@
+{
+ "pred": "p_y50_logit",
+ "baseline_PMH_book": {
+  "trades": 19,
+  "win%": 52.6,
+  "total": 160.18,
+  "PF": 2.55,
+  "maxDD": -38.22,
+  "H1": 94.08,
+  "H2": 66.1,
+  "ex_best": 93.27,
+  "big_runners_+100%": [
+   "LABT 2026-11-05"
+  ]
+ },
+ "A_PMH_filter_p>=base": {
+  "trades": 17,
+  "win%": 52.9,
+  "total": 117.51,
+  "PF": 1.96,
+  "maxDD": -38.22,
+  "H1": 51.29,
+  "H2": 66.22,
+  "ex_best": 50.6,
+  "big_runners_+100%": [
+   "LABT 2026-11-05"
+  ]
+ },
+ "A_PMH_filter_p>=1.5base": {
+  "trades": 13,
+  "win%": 53.8,
+  "total": 128.18,
+  "PF": 2.19,
+  "maxDD": -32.62,
+  "H1": 61.42,
+  "H2": 66.76,
+  "ex_best": 61.27,
+  "big_runners_+100%": [
+   "LABT 2026-11-05"
+  ]
+ },
+ "B_model_events_k0.0": {
+  "trades": 25,
+  "win%": 52.0,
+  "total": 57.88,
+  "PF": 1.33,
+  "maxDD": -72.12,
+  "H1": 46.05,
+  "H2": 11.83,
+  "ex_best": -9.03,
+  "big_runners_+100%": [
+   "CNSY 2026-11-03",
+   "LABT 2026-11-05"
+  ]
+ },
+ "B_model_events_k1.0": {
+  "trades": 24,
+  "win%": 41.7,
+  "total": 21.05,
+  "PF": 1.11,
+  "maxDD": -83.3,
+  "H1": 20.96,
+  "H2": 0.09,
+  "ex_best": -45.86,
+  "big_runners_+100%": [
+   "CNSY 2026-11-03",
+   "LABT 2026-11-05"
+  ]
+ },
+ "B_model_events_k2.0": {
+  "trades": 24,
+  "win%": 33.3,
+  "total": -11.28,
+  "PF": 0.96,
+  "maxDD": -75.93,
+  "H1": -24.91,
+  "H2": 13.63,
+  "ex_best": -78.19,
+  "big_runners_+100%": [
+   "LABT 2026-11-05"
+  ]
+ },
+ "B_model_events_k3.0": {
+  "trades": 20,
+  "win%": 45.0,
+  "total": 22.31,
+  "PF": 1.09,
+  "maxDD": -92.86,
+  "H1": -57.02,
+  "H2": 79.33,
+  "ex_best": -44.6,
+  "big_runners_+100%": [
+   "LABT 2026-11-05"
+  ]
+ }
+}

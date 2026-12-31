@@ -1,0 +1,65 @@
+date,ticker,direction,entry,stop,target,outcome,R,notes
+2026-10-12,BMY,long,60.11,58.55,63.20,stop,-1.00,Plan 60.00-60.40; filled at 9:30 open 60.11; stopped 9:55 AM Mon
+2026-10-12,CRM,long,236.00,228.50,248.00,target,1.93,Plan 234-236; filled at 236 in first bar; Fri gapped open 250.51 over target (1.60R at 248)
+2026-10-12,IREN,long,36.33,34.50,40.20,stop,-1.66,Plan 36.20-36.50; filled at 9:30 open 36.33; Tue gapped open 33.30 below stop
+2026-10-14,ALB,long,99.50,96.80,105.00,stop,-1.00,Entry touched 9:30 bar; stopped 12:25 PM Wed
+2026-10-14,HPE,short,65.40,67.60,61.00,target,2.50,Entry touched 9:30 bar; Thu gapped open 59.91 under target (2.00R at 61)
+2026-10-15,WMT,long,118.00,116.00,122.00,target,2.00,"Filled 3:30 PM Thu Oct 15; target 122 hit Fri Oct 23 9:30 bar (high 122.22, low 121.32 above stop)"
+2026-10-15,ERIC,long,10.50,10.08,11.35,open,,"Filled 9:30 bar Thu Oct 15; still open, week of Oct 19 range 10.22-10.675; last 10.66 Fri Oct 23 close (+0.38R unrealized)"
+2026-10-15,RKLB,short,55.00,57.20,50.00,target,2.27,Entry traded 9:30 bar; target hit 9:55 AM Thu (low 49.69)
+2026-10-16,AA,long,41.40,40.20,43.80,target,2.00,Entry touched 9:30 bar; target hit 10:30 AM Fri (high 43.83); closed 41.45
+2026-10-16,TRV,short,372.00,378.00,360.00,stop,-1.00,Entry and stop both traded in first 5 min (high 378.25); closed 389.54
+2026-10-16,CRWV,short,66.50,70.00,59.50,not filled,,High 65.84 never reached 66.50 entry; low 59.90
+2026-10-19,CLF,long,13.45,12.95,14.50,stop,-1.00,Pullback entry filled 9:36 AM Mon; stopped 10:02 AM Mon (low 12.94); closed Fri 13.90
+2026-10-19,DDOG,long,254.00,247.50,268.00,not filled,,Mon low 256.14 never reached 254 dip-buy; (Tue dip to 252.98 then 268 target Wed would have been +2.15R if order left working)
+2026-10-19,XLE,short,67.95,68.55,66.65,stop,-1.00,Filled 9:30 Mon; Tue low 66.83 just missed 66.65 target; stopped 3:00 PM Wed (high 68.555)
+2026-10-20,RTX,long,195.50,193.40,199.70,stop,-1.00,Entry traded 9:45 AM Tue (1-min); stopped 10:30 AM Tue (low 192.38)
+2026-10-20,HAL,long,34.40,33.60,36.00,not filled,,"Tue high 33.83 never reached 34.40 (touched Thu open, stopped 9:45 Thu)"
+2026-10-20,SOLS,long,63.10,61.80,65.70,stop,-1.00,Filled 10:20 AM Tue; Wed high 65.43 just under 65.70 target; stopped 9:40 AM Thu
+2026-10-21,SMCI,long,38.20,37.40,39.80,not filled,,High 37.45 Wed never reached 38.20 trigger
+2026-10-21,DELL,long,498.50,490.50,514.50,stop,-1.00,Break traded 9:30 bar Wed (high 502); stopped 9:35 AM Wed (low 489.71)
+2026-10-23,RNG,long,93.10,90.90,97.50,not filled,,"Never reclaimed 93; day high 90.51, closed 83.39"
+2026-10-23,AMT,long,201.20,198.40,206.80,stop,-1.00,"Opened 200.72, tagged 202.50 in first minute then fell to 197.86 same minute; stopped 9:30-9:31 Fri"
+2026-10-23,AXP,short,314.80,319.60,305.20,stop,-1.00,Broke below 314.80 in 9:30 bar (low 313.04); stopped 9:35 AM Fri (high 321.00); closed 313.22
+2026-11-23,DELL,long,304.25,295.0,322.75,gapped past entry (skipped),,"Opened 376.50, 7.8R past trigger; 0.15R gate skip; not counted"
+2026-11-24,ANF,long,158.1,152.9,168.5,gapped past entry (skipped),,Opened 161.41 (0.63R past trigger); skip by 0.15R gate; not counted
+2026-11-24,DLTR,long,156.35,150.9,167.25,open at close,-0.31,Filled 10:55; same-day close 154.66; stop 150.90 not hit Tue; hold-through: stopped Fri 11-27 09:40 (-1.00R)
+2026-11-24,BENF,long,0.775,0.68,0.965,target,2.0,Filled 10:30 (5m bars); target 0.965 hit 13:20; day high 1.10. Paper ORP book exited -0.11R at 12:16
+2026-11-25,LI,long,11.55,11.3,12.05,open at close,1.36,Filled 12:15; same-day close 11.89 (+1.36R mark); hold-through: target hit Fri 11-27 open (+2.00R)
+2026-11-25,WDAY,short,160.95,164.25,154.35,not filled,,Opened 175.02; never reached 160.95
+2026-11-27,XP,long,17.7,16.75,19.6,not filled,,"Opened 17.29, day high 17.34; never reached 17.70"
+2026-11-27,BABA,long,90.75,88.9,94.8,not filled,,Day high 90.58; never reached 90.75
+2026-11-30,MU,long,684.6,668.9,719.5,target,2.22,filled 2026-11-30 09:30; target 2026-12-01 11:45
+2026-11-30,LAES,long,2.55,2.27,3.11,not filled,,"open 1.8250000476837158, day range 1.67-2.06"
+2026-12-01,BTC-USD,long,61650.0,60450.0,64050.0,not filled,,"open 60359.05078125, day range 59474.70-61240.74"
+2026-12-02,GTLB,long,60.25,58.7,63.35,not filled,,"open 58.349998474121094, day range 49.29-58.35"
+2026-12-02,ARGX,long,1151.5,1119.0,1216.5,stop,-1.00,filled 2026-12-02 09:30; stop 1119 hit 2026-12-15 09:35 (low 1115.20); updated from open -0.23R on 12-11
+2026-12-03,NTSK,long,33.85,32.6,36.35,target,2.0,filled 2026-12-03 09:30; target 2026-12-03 09:50
+2026-12-04,S,long,30.85,29.95,32.65,stop,-1.0,filled 2026-12-04 09:30; stop 2026-12-04 10:25
+2026-12-07,RBLX,long,65.85,64.3,69.0,stop,-1.0,filled 2026-12-07 09:30; stop 2026-12-07 10:00
+2026-12-08,USNA,long,19.22,18.45,20.76,stop,-1.0,filled 2026-12-08 09:30; stop 2026-12-08 09:55
+2026-12-08,NVDA,long,134.46,130.85,141.7,not filled,,5m bars: never reached 134.46 on 12-08 (open 131.29)
+2026-12-09,CHWY,long,25.45,24.65,27.05,stop,-1.0,"filled 2026-12-09 09:35 (opened 24.70, gapped through to entry); same 09:35 5m bar also touched stop; order unknown, scored conservatively as stop"
+2026-12-10,AVGO,long,326.6,317.4,345.0,target,2.0,filled 2026-12-10 09:30; target 2026-12-10 09:50
+2026-12-10,LAES,long,4.16,3.85,4.78,not filled,,open 3.50; never reached 4.16 on 12-10
+2026-12-14,RBLX,long,76.85,74.40,81.75,not filled,,Dec 14 high 74.37 never reached 76.85 entry
+2026-12-15,TSLA,long,373.60,367.90,385.00,stop,-1.00,opened 375.72 above entry; 9:30 5m bar traded back through 373.60; stopped 10:55 (low 367.29); day high 379.02
+2026-12-16,JBL,long,286.50,279.50,300.50,stop,-1.00,"opened 287.08; 1m 9:32 traded from above entry through 286.50 and stop 279.50 in the same minute (low 277.00); order unknown, scored conservatively as stop"
+2026-12-16,XENE,long,53.50,51.50,57.50,stop,-1.00,filled 9:30 5m bar (high 55.22); stopped 13:00 (low 51.16); high after fill 56.50 never reached 57.50
+2026-12-17,MRNA,long,272.60,263.90,290.00,stop,-1.00,filled 10:20 5m bar (high 274.55); high 282.47; stopped 13:35 (low 262.40)
+2026-12-17,KMX,long,53.75,52.45,56.35,stop,-1.00,"9:30 dipped to stop before entry; entry reached 1m 9:32, which also traded to 52.22 through the stop; order unknown, scored conservatively as stop"
+2026-12-17,LEN,short,63.95,65.90,60.05,not filled,,"Dec 17 low 64.21 never reached 63.95; reached next day 12:50, not counted"
+2026-12-18,DRI,long,250.10,245.00,260.30,stop,-1.00,1m entry 9:31 (high 250.26); stopped 9:33 (low 244.22)
+2026-12-18,MU,short,798.00,815.00,764.00,target,2.62,opened 797.82 through entry; still open at Dec 18 close; target gapped through at Dec 22 09:30 open 753.52 (planned 2.00R at 764); stop 815 never hit
+2026-12-18,NKE,short,32.78,33.45,31.44,target,2.00,"entry 1m 9:32 Dec 18; still open at Dec 18 close; target 31.44 hit Dec 21 09:30 (low 31.33, open 31.63); stop 33.45 not hit after entry"
+2026-12-21,XPEV,long,10.37,10.14,10.83,not filled,,Dec 21 high 10.24 never reached 10.37 entry; open 10.11
+2026-12-21,QBTS,long,11.10,10.76,11.78,stop,-1.00,filled 9:30 1m bar (high 11.10); stopped 9:40 (low 10.74)
+2026-12-21,ANT,short,150.10,153.50,143.30,target,2.00,filled 9:30 1m bar (low 147.07); target 143.30 hit 9:37 (low 142.95)
+2026-12-22,NVDA,short,133.30,136.60,126.70,not filled,,Dec 22 low 133.89 never reached 133.30 entry
+2026-12-22,AMRZ,long,46.05,44.95,48.25,not filled,,Dec 22 high 45.67 never reached 46.05 entry; later touch Dec 24 not counted
+2026-12-22,OXY,long,52.35,51.35,54.35,open,0.19,filled 9:49 1m bar (high 52.36); after fill low 51.64 missed 51.35 stop and high 52.60 missed 54.35 target; Thu Dec 24 close 52.54 (+0.19R mark)
+2026-12-23,CMPS,long,12.18,11.52,13.50,not filled,,Dec 23 high 11.51 never reached 12.18 entry
+2026-12-23,MP,long,43.80,41.55,48.30,stop,-1.00,filled 9:30 1m bar (high 44.38); stopped 15:51 (low 40.30); day high 45.39 missed 48.30 target
+2026-12-24,MSTR,long,64.35,62.95,67.15,open,1.11,filled 9:50 1m bar (high 64.37); after fill low 63.94 missed 62.95 stop and high 66.32 missed 67.15 target; Thu Dec 24 1:00 PM ET close 65.90 (+1.11R mark)
+2026-12-24,WYFI,short,7.50,7.92,6.66,gapped past entry (skipped),,"Opened 7.08, already past the 7.44 skip level (0.15R gate); not counted. Later stopped at 10:05 only as a hypothetical."
+2026-12-24,MP,short,37.35,38.40,35.25,stop,-1.00,filled 9:31 1m bar (low 36.80); stopped 9:59 (high 38.76); low 36.80 missed 35.25 target

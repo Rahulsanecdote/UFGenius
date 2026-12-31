@@ -1,0 +1,58 @@
+{
+ "n": 19,
+ "mean_ret": 0.0851,
+ "sd_ret": 0.2603,
+ "worst": -0.273,
+ "best": 0.67,
+ "kelly_f_unconstrained_upto3x": 1.646,
+ "kelly_f_capped_1": 1.0,
+ "mu_over_var_approx": 1.256,
+ "bootstrap_f*_pcts_5_25_50_75_95": [
+  0.0,
+  0.951,
+  1.689,
+  2.388,
+  3.0
+ ],
+ "bootstrap_P(f*=0)": 0.07,
+ "t_stat": 1.43,
+ "shrunk_kelly_t2/(t2+1)": 1.103,
+ "by_fraction": {
+  "0.1": {
+   "log_growth_per_trade": 0.0082,
+   "P_maxDD_gt_30pct_over_60_trades": 0.0,
+   "median_equity_x_after_60": 1.63,
+   "p5_equity_x_after_60": 1.19
+  },
+  "0.25": {
+   "log_growth_per_trade": 0.0192,
+   "P_maxDD_gt_30pct_over_60_trades": 0.068,
+   "median_equity_x_after_60": 3.14,
+   "p5_equity_x_after_60": 1.47
+  },
+  "0.5": {
+   "log_growth_per_trade": 0.0346,
+   "P_maxDD_gt_30pct_over_60_trades": 0.64,
+   "median_equity_x_after_60": 7.97,
+   "p5_equity_x_after_60": 1.78
+  },
+  "0.75": {
+   "log_growth_per_trade": 0.0467,
+   "P_maxDD_gt_30pct_over_60_trades": 0.945,
+   "median_equity_x_after_60": 16.42,
+   "p5_equity_x_after_60": 1.87
+  },
+  "1.0": {
+   "log_growth_per_trade": 0.0557,
+   "P_maxDD_gt_30pct_over_60_trades": 0.992,
+   "median_equity_x_after_60": 27.4,
+   "p5_equity_x_after_60": 1.64
+  }
+ },
+ "dd_capped_f(P(DD>30%)<=5%)": 0.2,
+ "all_pmh_signals": {
+  "n": 42,
+  "mean_ret": -0.0118,
+  "kelly_f": 0.0
+ }
+}

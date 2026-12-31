@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Resilient python launcher: venv -> bootstrap+venv -> system python3
+D="$(cd "$(dirname "$0")" && pwd)"
+V="$D/.venv/bin/python"
+if [ ! -x "$V" ]; then
+  echo "[py] venv missing, bootstrapping $(date)" >>"$D/py_errors.log"
+  "$D/bootstrap.sh" >>"$D/py_errors.log" 2>&1 || echo "[py] bootstrap failed $(date)" >>"$D/py_errors.log"
+fi
+export PYTHONPATH="$D${PYTHONPATH:+:$PYTHONPATH}"
+if [ -x "$V" ]; then exec "$V" "$@"; fi
+echo "[py] falling back to system python3 $(date)" >>"$D/py_errors.log"
+exec python3 "$@"

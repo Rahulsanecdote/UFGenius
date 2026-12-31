@@ -1,0 +1,241 @@
+{
+ "symbol_days": 788,
+ "jev_ok_symbol_days": 784,
+ "symbol_days_with_prior_headlines": 453,
+ "fallback_reasons": {
+  "timeout": 4
+ },
+ "events_with_jev": 1243,
+ "y50_by_j_hard_tercile": {
+  "size": {
+   "low": 415,
+   "mid": 414,
+   "high": 414
+  },
+  "mean": {
+   "low": 0.06,
+   "mid": 0.068,
+   "high": 0.027
+  }
+ },
+ "y50_by_j_cont_tercile": {
+  "size": {
+   "low": 415,
+   "mid": 414,
+   "high": 414
+  },
+  "mean": {
+   "low": 0.041,
+   "mid": 0.065,
+   "high": 0.048
+  }
+ },
+ "y50_by_j_trap_tercile": {
+  "size": {
+   "low": 415,
+   "mid": 414,
+   "high": 414
+  },
+  "mean": {
+   "low": 0.046,
+   "mid": 0.048,
+   "high": 0.06
+  }
+ },
+ "y50_by_j_dil_hi_tercile": {
+  "size": {
+   "low": 415,
+   "mid": 414,
+   "high": 414
+  },
+  "mean": {
+   "low": 0.06,
+   "mid": 0.039,
+   "high": 0.056
+  }
+ },
+ "y50_by_news": {
+  "size": {
+   "0.0": 490,
+   "1.0": 753
+  },
+  "mean": {
+   "0.0": 0.057,
+   "1.0": 0.048
+  }
+ },
+ "lift_y50_logit": {
+  "logloss_gain": -0.0069,
+  "logloss_gain_ci95": [
+   -0.0177,
+   0.00101
+  ],
+  "brier_gain": -0.000707,
+  "brier_gain_ci95": [
+   -0.00168,
+   0.000113
+  ],
+  "p_gain_le_0": 0.949
+ },
+ "lift_y50_gbm": {
+  "logloss_gain": -0.00548,
+  "logloss_gain_ci95": [
+   -0.01309,
+   0.00117
+  ],
+  "brier_gain": -0.001496,
+  "brier_gain_ci95": [
+   -0.003525,
+   0.000293
+  ],
+  "p_gain_le_0": 0.945
+ },
+ "lift_y100_logit": {
+  "logloss_gain": 0.00084,
+  "logloss_gain_ci95": [
+   -0.00163,
+   0.00352
+  ],
+  "brier_gain": -0.000224,
+  "brier_gain_ci95": [
+   -0.000586,
+   9.2e-05
+  ],
+  "p_gain_le_0": 0.248
+ },
+ "lift_y100_gbm": {
+  "logloss_gain": -0.00382,
+  "logloss_gain_ci95": [
+   -0.0117,
+   0.00261
+  ],
+  "brier_gain": -0.000269,
+  "brier_gain_ci95": [
+   -0.00089,
+   0.000223
+  ],
+  "p_gain_le_0": 0.86
+ },
+ "cv": {
+  "market_only|y50": {
+   "clim": {
+    "brier": 0.04896,
+    "logloss": 0.2042,
+    "auc": 0.5,
+    "brier_skill_vs_clim": 0.0
+   },
+   "logit": {
+    "brier": 0.04826,
+    "logloss": 0.1902,
+    "auc": 0.737,
+    "brier_skill_vs_clim": 0.0143
+   },
+   "gbm": {
+    "brier": 0.04884,
+    "logloss": 0.1924,
+    "auc": 0.745,
+    "brier_skill_vs_clim": 0.0025
+   }
+  },
+  "market_only|y100": {
+   "clim": {
+    "brier": 0.02053,
+    "logloss": 0.1031,
+    "auc": 0.5,
+    "brier_skill_vs_clim": 0.0
+   },
+   "logit": {
+    "brier": 0.02096,
+    "logloss": 0.0987,
+    "auc": 0.696,
+    "brier_skill_vs_clim": -0.0209
+   },
+   "gbm": {
+    "brier": 0.02039,
+    "logloss": 0.1004,
+    "auc": 0.743,
+    "brier_skill_vs_clim": 0.0068
+   }
+  },
+  "market+jev|y50": {
+   "clim": {
+    "brier": 0.04896,
+    "logloss": 0.2042,
+    "auc": 0.5,
+    "brier_skill_vs_clim": 0.0
+   },
+   "logit": {
+    "brier": 0.04897,
+    "logloss": 0.1971,
+    "auc": 0.703,
+    "brier_skill_vs_clim": -0.0002
+   },
+   "gbm": {
+    "brier": 0.05034,
+    "logloss": 0.1978,
+    "auc": 0.733,
+    "brier_skill_vs_clim": -0.0282
+   }
+  },
+  "market+jev|y100": {
+   "clim": {
+    "brier": 0.02053,
+    "logloss": 0.1031,
+    "auc": 0.5,
+    "brier_skill_vs_clim": 0.0
+   },
+   "logit": {
+    "brier": 0.02118,
+    "logloss": 0.0978,
+    "auc": 0.737,
+    "brier_skill_vs_clim": -0.0317
+   },
+   "gbm": {
+    "brier": 0.02066,
+    "logloss": 0.1043,
+    "auc": 0.708,
+    "brier_skill_vs_clim": -0.0063
+   }
+  },
+  "jev_only|y50": {
+   "clim": {
+    "brier": 0.04896,
+    "logloss": 0.2042,
+    "auc": 0.5,
+    "brier_skill_vs_clim": 0.0
+   },
+   "logit": {
+    "brier": 0.04901,
+    "logloss": 0.2063,
+    "auc": 0.538,
+    "brier_skill_vs_clim": -0.001
+   },
+   "gbm": {
+    "brier": 0.05069,
+    "logloss": 0.2183,
+    "auc": 0.532,
+    "brier_skill_vs_clim": -0.0353
+   }
+  },
+  "jev_only|y100": {
+   "clim": {
+    "brier": 0.02053,
+    "logloss": 0.1031,
+    "auc": 0.5,
+    "brier_skill_vs_clim": 0.0
+   },
+   "logit": {
+    "brier": 0.02047,
+    "logloss": 0.1006,
+    "auc": 0.522,
+    "brier_skill_vs_clim": 0.0029
+   },
+   "gbm": {
+    "brier": 0.0216,
+    "logloss": 0.1175,
+    "auc": 0.462,
+    "brier_skill_vs_clim": -0.0521
+   }
+  }
+ }
+}
