@@ -1,0 +1,1437 @@
+{
+  "updated_at": "2026-12-30T16:29:01-05:00",
+  "account": {
+    "cash": 30,
+    "max_risk_dollars": 0.6,
+    "whole_shares": true,
+    "spread_cap_under_5_pct": 1.5,
+    "spread_cap_above_5_pct": 0.5,
+    "reject_high_dilution": true,
+    "live_account_number": "REDACTED",
+    "live_account_masked": "[REDACTED ACCOUNT]",
+    "live_risk_pct_of_cash": 0.02,
+    "max_live_positions": 1
+  },
+  "live_execution": {
+    "account_number": "REDACTED",
+    "account_masked": "[REDACTED ACCOUNT]",
+    "broker": "robinhood_mcp",
+    "risk_pct_of_cash": 0.02,
+    "daily_loss_cap_pct_of_cash": 0.04,
+    "max_live_positions": 1,
+    "whole_shares_only": true,
+    "no_margin": true,
+    "no_pdt_violation": true,
+    "require_hard_stop": true,
+    "require_live_nbbo": true,
+    "max_spread_pct": 0.6,
+    "max_spread_to_stop_ratio": 0.2,
+    "promoted_book": "",
+    "promoted_for_date": "2026-10-28",
+    "promotion_basis": "Winning book across Mon-Tue (Oct 26-27) paper trades (USAR +1.432R on Oct 27; +$0.74 on $30, +$2.59 on $100, +$5.55 on $200, +$14.06 on $500) with positive 60d walk-forward expectancy (+0.119R after-cost avg_R, Train +0.148R / OOS +0.050R, PF 1.31).",
+    "promoted_at": "2026-10-27T22:26:01.805861-04:00",
+    "live_trading_enabled": false,
+    "demoted_at": "2026-11-09T09:35:00-05:00",
+    "demotion_basis": "research_2026-11-09: ODP -0.30R/trade (n=100, PF 0.47) on unbiased gapper universe; 0/288 variants positive OOS. Rahul approved: no live books; [REDACTED ACCOUNT] stays in cash."
+  },
+  "adaptive_rules": {
+    "premarket_ideas_earliest_entry_et": "09:40",
+    "orb_confirm_after_et": "09:40",
+    "reject_high_dilution": true,
+    "require_vwap_and_ema9_alignment": true,
+    "trail_be_trigger_r": 1.2,
+    "orb_trl_be_trigger_r": 1.5,
+    "trail_partial_r": 2,
+    "trail_partial_fraction": 0.5,
+    "trail_indicator": "5m_9ema",
+    "max_trades_per_ticker_per_day": 1,
+    "no_new_entries_after_et": "15:15",
+    "afternoon_only_books": [
+      "AFT_2ND_LEG",
+      "POWER_HOUR_HOD"
+    ],
+    "afternoon_min_rvol": 2,
+    "afternoon_require_above_vwap": true,
+    "afternoon_require_ema9_gt_ema20": true,
+    "options_min_delta": 0.5,
+    "options_time_stop_minutes": 60,
+    "options_time_stop_min_underlying_r": 0.5,
+    "options_max_dte_min": 14,
+    "options_max_spread_pct": 5,
+    "options_require_positive_ev_book": true,
+    "lessons_applied": [
+      "Post-9:40 AM ET whipsaw filter: pre-market scorecard ideas and FPB setups wait until >=09:40 ET after 9:30-9:35 stop-outs (ZURA -1.17R, SRTM -1.18R, DELL/AMT/AXP opening-bar stop-outs).",
+      "Adaptive trailing on ORB_TRL: after YMAT hit +6.42R MFE ($3.79) then round-tripped to a -1.25R stop under EOD hold, ORB_TRL arms BE stop at +1.5R, sells 50% at +2.0R, and trails under 5m 9EMA.",
+      "Dilution & spread gates: SRTM (-1.18R on 8-K 3.02 dilution) is auto-blocked by dilution.check != high and spread cap (1.5% < $5, 0.5% >= $5).",
+      "Big-gainer VWAP reclaim (VWP) & HOD_COIL volatility contraction capture secondary waves on intraday movers without chasing extended 1st-bar spikes.",
+      "2026-10-27 stale-alert fix: the 5 alerts filled within 1-9 min of firing (GRAL, VSH, DYN, WSC +2R targets; ELVN +0.41R) were +8.4R on real 1m bars, but tier MOM entries came at 13:09 (2+ hours late, $0.15-0.47 above trigger) and netted about -0.55R. MOM now only enters within 30 min of trigger and at most 0.35R above it; 60d test of taking the same breakout 60 min late was -0.27R/trade.",
+      "2026-10-27 late-day gate: AEYE 14:49 (-1.06R) and BTG 15:09 (-0.25R) lost; no new MOM entries after 14:30, no tier entries after 14:45, BIG_GAINER_FLAG window cut to 14:00.",
+      "2026-10-27 give-back: WSC reached +0.95R MFE and closed -0.03R, DYN +1.44R then -0.12R; MOM takes 50% at +1.0R and moves rest to breakeven.",
+      "2026-10-27 options: SOFI 17C (0.41 delta, 10 DTE) bled -27% over 3 hours with no underlying progress; require delta >=0.45 and exit if underlying hasn't made +0.5R within 60 min.",
+      "2026-10-27 EARLY_MOM_HOD (systematic version of the early-momentum alert) backtested negative after costs on 60d (-0.21R base, best variant -0.14R); not promoted. MOM stays alert-driven paper only, no size increase.",
+      "Oct 27 EOD Adaptation #1 (Retire Legacy ORB): ORB triggered on sub-$1 NEXR ($0.6531) at 09:46 ET and stopped at $0.6352 (-1.77R). Legacy ORB and MOM/ORP afternoon chasers are retired; all active books enforce min_price >= $4.25 and JEV gate.",
+      "Oct 27 EOD Adaptation #2 (Afternoon Re-Entry & Time-of-Day Discipline): NOK won +0.49R on Monday then gave back -0.50R on a Tuesday afternoon MOM re-entry; ELVN (-0.51R), BTG (-0.25R), DYN (-0.12R), and WSC (-0.03R) bled in afternoon chop. Enforced max 1 trade per ticker per day, no new entries after 15:15 ET, and afternoon entries restricted to AFT_2ND_LEG / POWER_HOUR_HOD with RVOL >= 2.0x above VWAP & 9EMA > 20EMA.",
+      "Oct 27 EOD Adaptation #3 (Paper Options Delta & 60m Time-Stop): NOK $8C (delta 0.34, OTM) and SOFI $30C lost -11.8% (-$8.00) to theta/IV crush when underlying stalled. Enforced minimum delta >= 0.45 (ATM/slight-ITM) and a 60-minute time-stop if underlying has not reached +0.5R.",
+      "Oct 28 Live Promotion (ODP -> MCP [REDACTED ACCOUNT]): ODP won +1.432R on USAR on Oct 27 (+$0.74 on $30, +$2.59 on $100, +$5.55 on $200, +$14.06 on $500) and passed 60d walk-forward (+0.119R avg_R, Train +0.148R / OOS +0.050R, PF 1.31). Promoted ODP to mode='live' for Robinhood account REDACTED ([REDACTED ACCOUNT]) scaled to 2% risk of actual cash balance, max 1 live position, while keeping the other 9 active books in mode='paper'.",
+      {
+        "date": "2026-11-02",
+        "lessons": [
+          "4-bar stagnation scratch removed for BGF/FPB/HTF/ORB_TRL/POWER_HOUR_HOD (60d: lab books +0.152R with vs +0.120R without the scratch); kept for MOM, EMA9_SURF and live ODP",
+          "FPB/HTF/ORB_TRL skip entries >0.35R above breakout trigger (60d: FPB +0.42 vs -0.08R, HTF +0.44 vs +0.02R, ORB_TRL +0.27 vs -0.06R)",
+          "BIG_GAINER_FLAG entries only until 12:00 ET (60d: before noon +0.33R n=30, after noon -0.10R n=23, OOS -0.36R)",
+          "Lab entry cutoffs now enforced in tiers.py: 14:45 ET for most books, 15:15 for afternoon books (fixes REPL 15:52 entry)",
+          "Combined 60d: proposed rules +0.26R avg on 239 trades (IS +0.256, OOS +0.268) vs current +0.12R on 358"
+        ]
+      },
+      "2026-11-09 post-close: NVTS FPB (paused book) was carried from Nov 3 through the Nov 4-6 outage and stopped pre-open at 09:06 (-1.05R). tiers.py now holds stale overnight carries untouched before 09:30 and flattens them at the first regular-hours cycle; stops hit with price already through the stop fill at the worse of bid and stop-minus-spread.",
+      "2026-11-17 lab: HTF moved to paper log-only (realized 0/6 winners, avg -0.46R; realistic-universe backtest -0.019R n=78 PF 0.96). New gate skips long entries more than 0.10R below the trigger (UNFI filled 0.38R under its 52.78 break, -0.73R/-1.09R)."
+    ],
+    "mom_alert_max_minutes_after_trigger": 30,
+    "mom_max_entry_above_trigger_r": 0.35,
+    "mom_no_new_entries_after_et": "14:30",
+    "tier_no_new_entries_after_et": "14:45",
+    "mom_partial_r": 1,
+    "mom_partial_fraction": 0.5,
+    "mom_be_after_partial": true,
+    "mom_stagnation_scratch_bars": 4,
+    "mom_stagnation_min_mfe_r": 0.3,
+    "big_gainer_flag_window_end_et": "12:00",
+    "stagnation_scratch_exempt_books": [
+      "BIG_GAINER_FLAG",
+      "FPB",
+      "HTF",
+      "ORB_TRL",
+      "POWER_HOUR_HOD"
+    ],
+    "lab_chase_cap_books": [
+      "FPB",
+      "HTF",
+      "ORB_TRL"
+    ],
+    "lab_max_entry_above_trigger_r": 0.35,
+    "paused_books": [
+      "BIG_GAINER_FLAG",
+      "FPB",
+      "ORB_TRL",
+      "VWAP_SPRING",
+      "EMA9_SURF",
+      "AFT_2ND_LEG",
+      "MOM"
+    ],
+    "paper_log_only_books": [
+      "ODP",
+      "HTF",
+      "HOD_COIL",
+      "POWER_HOUR_HOD"
+    ],
+    "watch_only_books": {
+      "POWER_HOUR_HOD": 0.5
+    },
+    "max_entry_above_trigger_r_all": 0.15,
+    "min_stop_pct_of_price": 2,
+    "no_new_longs_after_et": "12:00",
+    "no_new_longs_after_exempt_books": [
+      "POWER_HOUR_HOD"
+    ],
+    "stagnation_scratch_enabled": false,
+    "rules_2026_11_09": "Applied research_2026-11-09 (Rahul approved): no live books; paused 7 books; ODP log-only; watch-only HOD_COIL/HTF/POWER_HOUR_HOD at 1% risk; chase cap 0.15R; min stop 2%; no new longs after 12:00 ET (POWER_HOUR_HOD exempt); 20m stagnation scratch removed; new paper books GAP_FADE_SHORT & EARNINGS_GAP_LONG at 1% risk.",
+    "options_max_delta": 0.6,
+    "options_max_premium_risk_pct_of_book": 2,
+    "options_max_entry_minutes_after_trigger": 15,
+    "options_no_buy_days_before_earnings": 3,
+    "stale_carry_guard": true,
+    "stop_fill_through_stop_uses_bid": true,
+    "max_entry_below_trigger_r": 0.1,
+    "rules_2026_11_18": "Lab 2026-11-18: HOD_COIL -> paper log-only (live paper 0/3 distinct trades, avg -0.85R; realistic gapper BT n=57 +0.076R PF 1.18 with train half -0.148R, fails >=+0.10R both halves)."
+  },
+  "baseline_comparison": {
+    "ORB": {
+      "active": false,
+      "backtest": {
+        "trades": 1085,
+        "wins": 400,
+        "losses": 685,
+        "win_rate_pct": 36.9,
+        "avg_R": -0.213,
+        "total_R": -230.85,
+        "max_drawdown_R": -231.02,
+        "profit_factor": 0.64,
+        "avg_mfe_R": 0.87,
+        "avg_mae_R": -0.83,
+        "train_trades": 671,
+        "train_avg_R": -0.278,
+        "oos_trades": 414,
+        "oos_avg_R": -0.107,
+        "walk_forward_pass": false,
+        "ev_flag": "negative"
+      },
+      "live": {
+        "closed_trades": 5,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 20,
+        "avg_R": -0.976,
+        "total_R": -4.88,
+        "realized_pnl": -2.95,
+        "max_mfe_R": 6.42
+      },
+      "status": "retired_demoted_negative_ev",
+      "replaced_by": "ORB_TRL",
+      "reason": "Demoted/disabled (-0.246R 60d backtest, -1.77R live today on NEXR sub-$1 trap); replaced by ORB_TRL + JEV gate + $4.25 min price floor."
+    },
+    "BRK": {
+      "active": false,
+      "backtest": {
+        "trades": 507,
+        "wins": 153,
+        "losses": 354,
+        "win_rate_pct": 30.2,
+        "avg_R": -0.369,
+        "total_R": -187.23,
+        "max_drawdown_R": -186.3,
+        "profit_factor": 0.5,
+        "avg_mfe_R": 0.97,
+        "avg_mae_R": -0.98,
+        "train_trades": 275,
+        "train_avg_R": -0.408,
+        "oos_trades": 232,
+        "oos_avg_R": -0.324,
+        "walk_forward_pass": false,
+        "ev_flag": "negative"
+      },
+      "live": {
+        "closed_trades": 4,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 75,
+        "avg_R": 0.065,
+        "total_R": 0.26,
+        "realized_pnl": 0.1,
+        "max_mfe_R": 1.17
+      },
+      "status": "retired_demoted_negative_ev",
+      "replaced_by": [
+        "AFT_2ND_LEG",
+        "POWER_HOUR_HOD",
+        "HOD_COIL"
+      ],
+      "reason": "Demoted/disabled (-0.358R 60d backtest); replaced by walk-forward validated breakout books (AFT_2ND_LEG, POWER_HOUR_HOD, HOD_COIL)."
+    }
+  },
+  "live_diagnostics": {
+    "journal_by_book": {
+      "BIG_GAINER_FLAG_100": {
+        "closed_trades": 1,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 0,
+        "avg_R": -1.06,
+        "total_R": -1.06,
+        "realized_pnl": -1.34,
+        "max_mfe_R": 0.19
+      },
+      "BIG_GAINER_FLAG_200": {
+        "closed_trades": 1,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 0,
+        "avg_R": -1.06,
+        "total_R": -1.06,
+        "realized_pnl": -1.07,
+        "max_mfe_R": 0.19
+      },
+      "BIG_GAINER_FLAG_500": {
+        "closed_trades": 1,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 0,
+        "avg_R": -1.06,
+        "total_R": -1.06,
+        "realized_pnl": -4.82,
+        "max_mfe_R": 0.19
+      },
+      "BRK": {
+        "closed_trades": 4,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 75,
+        "avg_R": 0.065,
+        "total_R": 0.26,
+        "realized_pnl": 0.1,
+        "max_mfe_R": 1.17
+      },
+      "FPB": {
+        "closed_trades": 2,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 0,
+        "avg_R": -0.739,
+        "total_R": -1.48,
+        "realized_pnl": -0.47,
+        "max_mfe_R": 0.95
+      },
+      "HOD_COIL": {
+        "closed_trades": 1,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 0,
+        "avg_R": -1.111,
+        "total_R": -1.11,
+        "realized_pnl": -0.6,
+        "max_mfe_R": 1
+      },
+      "MOM_100": {
+        "closed_trades": 5,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 0,
+        "avg_R": -0.283,
+        "total_R": -1.41,
+        "realized_pnl": -0.73,
+        "max_mfe_R": 1.25
+      },
+      "MOM_200": {
+        "closed_trades": 5,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 0,
+        "avg_R": -0.283,
+        "total_R": -1.41,
+        "realized_pnl": -0.97,
+        "max_mfe_R": 1.25
+      },
+      "MOM_500": {
+        "closed_trades": 5,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 0,
+        "avg_R": -0.283,
+        "total_R": -1.41,
+        "realized_pnl": -3.22,
+        "max_mfe_R": 1.25
+      },
+      "ODP": {
+        "closed_trades": 1,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 100,
+        "avg_R": 1.432,
+        "total_R": 1.43,
+        "realized_pnl": 0.74,
+        "max_mfe_R": 1.94
+      },
+      "ODP_100": {
+        "closed_trades": 1,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 100,
+        "avg_R": 1.432,
+        "total_R": 1.43,
+        "realized_pnl": 2.59,
+        "max_mfe_R": 1.49
+      },
+      "ODP_200": {
+        "closed_trades": 1,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 100,
+        "avg_R": 1.432,
+        "total_R": 1.43,
+        "realized_pnl": 5.55,
+        "max_mfe_R": 1.49
+      },
+      "ODP_500": {
+        "closed_trades": 1,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 100,
+        "avg_R": 1.432,
+        "total_R": 1.43,
+        "realized_pnl": 14.06,
+        "max_mfe_R": 1.49
+      },
+      "ORB": {
+        "closed_trades": 5,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 20,
+        "avg_R": -0.976,
+        "total_R": -4.88,
+        "realized_pnl": -2.95,
+        "max_mfe_R": 6.42
+      },
+      "ORB_TRL": {
+        "closed_trades": 1,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 100,
+        "avg_R": 0.488,
+        "total_R": 0.49,
+        "realized_pnl": 0.17,
+        "max_mfe_R": 0.86
+      },
+      "ORP_100": {
+        "closed_trades": 1,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 0,
+        "avg_R": -0.151,
+        "total_R": -0.15,
+        "realized_pnl": -0.22,
+        "max_mfe_R": 0.18
+      },
+      "ORP_200": {
+        "closed_trades": 1,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 0,
+        "avg_R": -0.151,
+        "total_R": -0.15,
+        "realized_pnl": -0.44,
+        "max_mfe_R": 0.18
+      },
+      "ORP_500": {
+        "closed_trades": 1,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 0,
+        "avg_R": -0.151,
+        "total_R": -0.15,
+        "realized_pnl": -1.32,
+        "max_mfe_R": 0.18
+      }
+    },
+    "tier_by_book": {
+      "BIG_GAINER_FLAG": {
+        "exit_events": 3,
+        "symbols": [
+          "AEYE"
+        ],
+        "avg_R": -1.06,
+        "total_pnl_across_tiers": -7.23
+      },
+      "MOM": {
+        "exit_events": 15,
+        "symbols": [
+          "BTG",
+          "DYN",
+          "ELVN",
+          "NOK",
+          "WSC"
+        ],
+        "avg_R": -0.282,
+        "total_pnl_across_tiers": -4.92
+      },
+      "ODP": {
+        "exit_events": 6,
+        "symbols": [
+          "USAR"
+        ],
+        "avg_R": 1.43,
+        "total_pnl_across_tiers": 22.2
+      },
+      "ORP": {
+        "exit_events": 3,
+        "symbols": [
+          "SOFI"
+        ],
+        "avg_R": -0.15,
+        "total_pnl_across_tiers": -1.98
+      }
+    },
+    "scorecard": {
+      "total_ideas": 22,
+      "filled_closed": 16,
+      "overall_avg_R": -0.06,
+      "overall_total_R": -0.96,
+      "opening_chases_count": 14,
+      "opening_chases_wins": 5,
+      "opening_chases_avg_R": 0.074,
+      "post_open_confirm_count": 2,
+      "post_open_confirm_wins": 0,
+      "post_open_confirm_avg_R": -1
+    },
+    "paper_log": {
+      "total_logged_events": 423,
+      "buys": 38,
+      "sells": 41,
+      "skips": 23
+    }
+  },
+  "books": {
+    "HTF": {
+      "name": "High-Tight Flag / Power Consolidation Breakout",
+      "active": true,
+      "priority": 1,
+      "window_et": [
+        "09:50",
+        "11:45"
+      ],
+      "min_price": 5,
+      "min_day_gain_pct": 5,
+      "max_day_gain_pct": 45,
+      "min_gap_pct": 2,
+      "min_intraday_pct": 2,
+      "max_flag_width_pct": 2.8,
+      "min_hod_proximity_ratio": 0.985,
+      "min_break_vol_ratio": 1.2,
+      "be_trigger_r": 1,
+      "partial_target_r": 1.5,
+      "partial_fraction": 0.5,
+      "time_stop_bars": 8,
+      "max_cost_r": 0.22,
+      "trail": "5m_9ema",
+      "description": "Walk-forward #1 (+0.285R avg on 113-sym 60d, +0.246R Train / +0.470R OOS): requires >=2% gap and >=2% intraday extension (total +5% to +45%, price >=$5), a tight 3-bar flag (<=2.8% width) within 1.5% of HOD holding VWAP & 9EMA, breaking out on >=1.2x volume with round-trip spread cost <=22% of 1R.",
+      "backtest": {
+        "trades": 35,
+        "wins": 15,
+        "losses": 20,
+        "win_rate_pct": 42.9,
+        "avg_R": 0.285,
+        "total_R": 9.96,
+        "max_drawdown_R": -3.73,
+        "profit_factor": 2.27,
+        "avg_mfe_R": 1.1,
+        "avg_mae_R": -0.5,
+        "train_trades": 29,
+        "train_avg_R": 0.246,
+        "oos_trades": 6,
+        "oos_avg_R": 0.47,
+        "walk_forward_pass": true,
+        "ev_flag": "positive"
+      },
+      "live": {
+        "closed_trades": 0,
+        "open_trades": 0,
+        "open_symbols": [],
+        "total_R": 0
+      },
+      "mode": "paper",
+      "watch_only": false,
+      "risk_multiplier": 0.5,
+      "paper_log_only": true,
+      "paused_reason": "2026-11-17 lab: log-only, realized 0/6 avg -0.46R; realistic BT -0.019R n=78"
+    },
+    "FPB": {
+      "name": "Post-9:40 AM First-Pullback Continuation",
+      "active": false,
+      "priority": 4,
+      "window_et": [
+        "09:40",
+        "11:30"
+      ],
+      "min_price": 5,
+      "min_inplay_chg_pct": 5,
+      "min_impulse_gain_pct": 3,
+      "max_pullback_ema9_ratio": 1.005,
+      "min_pullback_vwap_ratio": 0.997,
+      "min_break_vol_ratio": 1.2,
+      "min_close_pos": 0.6,
+      "be_trigger_r": 1.2,
+      "partial_target_r": 2,
+      "partial_fraction": 0.5,
+      "time_stop_bars": 0,
+      "max_cost_r": 0.35,
+      "trail": "5m_9ema",
+      "description": "Walk-forward #2 (+0.173R avg on 113-sym 60d, +0.136R Train / +0.255R OOS): first post-9:40 ET pullback continuation on in-play stocks (price >=$5 & day gain >=+5%, or >=$4.25 & day gain >=+8.5% with cost <=0.16R) holding VWAP & 9EMA on dry volume and breaking prior high on >=1.2x volume.",
+      "backtest": {
+        "trades": 77,
+        "wins": 36,
+        "losses": 41,
+        "win_rate_pct": 46.8,
+        "avg_R": 0.173,
+        "total_R": 13.32,
+        "max_drawdown_R": -3.95,
+        "profit_factor": 1.37,
+        "avg_mfe_R": 1.44,
+        "avg_mae_R": -0.84,
+        "train_trades": 53,
+        "train_avg_R": 0.136,
+        "oos_trades": 24,
+        "oos_avg_R": 0.255,
+        "walk_forward_pass": true,
+        "ev_flag": "positive"
+      },
+      "live": {
+        "closed_trades": 2,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 0,
+        "avg_R": -0.739,
+        "total_R": -1.48,
+        "realized_pnl": -0.47,
+        "max_mfe_R": 0.95
+      },
+      "mode": "paused",
+      "paused": true,
+      "paused_reason": "research_2026-11-09: negative on unbiased gapper universe + live paper"
+    },
+    "ODP": {
+      "name": "Opening Drive Pullback Continuation",
+      "active": true,
+      "mode": "paper",
+      "priority": 6,
+      "window_et": [
+        "09:45",
+        "10:55"
+      ],
+      "min_price": 4.5,
+      "min_drive_gain_pct": 3.5,
+      "min_cum_dollar_vol_m": 3,
+      "min_break_vol_ratio": 1.05,
+      "be_trigger_r": 1,
+      "partial_target_r": 1.5,
+      "partial_fraction": 0.5,
+      "time_stop_bars": 8,
+      "max_cost_r": 0.35,
+      "trail": "5m_9ema",
+      "description": "Walk-forward #3 (+0.119R avg on 113-sym 60d, +0.148R Train / +0.050R OOS): opening drive >=+3.5% with >=$3M cumulative dollar volume and price >=$4.50, pulling back above VWAP without breaking HOD, then reclaiming prior bar high above VWAP & 9EMA.",
+      "backtest": {
+        "trades": 57,
+        "wins": 24,
+        "losses": 33,
+        "win_rate_pct": 42.1,
+        "avg_R": 0.119,
+        "total_R": 6.77,
+        "max_drawdown_R": -5.4,
+        "profit_factor": 1.31,
+        "avg_mfe_R": 1.18,
+        "avg_mae_R": -0.66,
+        "train_trades": 40,
+        "train_avg_R": 0.148,
+        "oos_trades": 17,
+        "oos_avg_R": 0.05,
+        "walk_forward_pass": true,
+        "ev_flag": "positive"
+      },
+      "live": {
+        "closed_trades": 1,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 100,
+        "avg_R": 1.432,
+        "total_R": 1.43,
+        "realized_pnl": 0.74,
+        "max_mfe_R": 1.94,
+        "tier_trades": {
+          "exit_events": 6,
+          "symbols": [
+            "USAR"
+          ],
+          "avg_R": 1.43,
+          "total_pnl_across_tiers": 22.2
+        }
+      },
+      "paper_log_only": true,
+      "paused": false,
+      "paused_reason": "research_2026-11-09: log signals only (no tier positions); -0.30R/trade on gapper universe"
+    },
+    "ORB_TRL": {
+      "name": "Adaptive Trailing Opening Range Breakout",
+      "active": false,
+      "priority": 9,
+      "window_et": [
+        "09:40",
+        "10:40"
+      ],
+      "min_price": 4.25,
+      "require_jev_gate": true,
+      "replaces_retired": [
+        "ORB",
+        "BRK"
+      ],
+      "or_bars": 2,
+      "min_day_chg_pct": 0.5,
+      "min_break_vol_ratio": 1.25,
+      "min_close_pos": 0.55,
+      "max_stop_pct": 4,
+      "be_trigger_r": 1.2,
+      "partial_target_r": 2,
+      "partial_fraction": 0.5,
+      "time_stop_bars": 0,
+      "max_cost_r": 0.21,
+      "trail": "5m_9ema",
+      "description": "Walk-forward #4 (+0.109R avg on 113-sym 60d, +0.248R avg on 73-sym 60d, positive in both Train & OOS): 10m opening range (9:30-9:40) breakout above VWAP & 9EMA on >=1.25x volume with strict spread-to-risk cap (round-trip cost <=0.21R), BE stop at +1.2R, 50% at +2.0R, trail 5m 9EMA.",
+      "backtest": {
+        "trades": 86,
+        "wins": 34,
+        "losses": 52,
+        "win_rate_pct": 39.5,
+        "avg_R": 0.098,
+        "total_R": 8.4,
+        "max_drawdown_R": -7.87,
+        "profit_factor": 1.23,
+        "avg_mfe_R": 1.17,
+        "avg_mae_R": -0.74,
+        "train_trades": 62,
+        "train_avg_R": 0.043,
+        "oos_trades": 24,
+        "oos_avg_R": 0.238,
+        "walk_forward_pass": true,
+        "ev_flag": "positive"
+      },
+      "live": {
+        "closed_trades": 1,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 100,
+        "avg_R": 0.488,
+        "total_R": 0.49,
+        "realized_pnl": 0.17,
+        "max_mfe_R": 0.86
+      },
+      "mode": "paused",
+      "paused": true,
+      "paused_reason": "research_2026-11-09: negative on unbiased gapper universe + live paper"
+    },
+    "HOD_COIL": {
+      "name": "High-of-Day Tight Volatility Contraction Breakout",
+      "active": true,
+      "priority": 8,
+      "window_et": [
+        "09:50",
+        "14:00"
+      ],
+      "min_price": 4.5,
+      "min_day_gain_pct": 4.5,
+      "coil_bars": 3,
+      "max_coil_range_ratio": 0.62,
+      "max_coil_width_pct": 2.2,
+      "min_hod_proximity_ratio": 0.988,
+      "min_break_vol_ratio": 1.3,
+      "min_close_pos": 0.6,
+      "be_trigger_r": 1,
+      "partial_target_r": 1.5,
+      "partial_fraction": 0.5,
+      "time_stop_bars": 8,
+      "max_cost_r": 0.35,
+      "trail": "5m_9ema",
+      "description": "Walk-forward #5 (+0.102R avg on 113-sym 60d, +0.266R avg on 73-sym 60d, positive in both Train & OOS): 3-bar tight volatility contraction coil near HOD on in-play movers (price >=$4.50, day gain >=+4.5%) with BE at +1.0R, 50% at +1.5R, and an 8-bar (40m) no-progress time stop.",
+      "backtest": {
+        "trades": 54,
+        "wins": 22,
+        "losses": 32,
+        "win_rate_pct": 40.7,
+        "avg_R": 0.102,
+        "total_R": 5.48,
+        "max_drawdown_R": -5.97,
+        "profit_factor": 1.25,
+        "avg_mfe_R": 1.26,
+        "avg_mae_R": -0.77,
+        "train_trades": 39,
+        "train_avg_R": 0.088,
+        "oos_trades": 15,
+        "oos_avg_R": 0.138,
+        "walk_forward_pass": true,
+        "ev_flag": "positive"
+      },
+      "live": {
+        "closed_trades": 1,
+        "open_trades": 0,
+        "open_symbols": [],
+        "win_rate_pct": 0,
+        "avg_R": -1.111,
+        "total_R": -1.11,
+        "realized_pnl": -0.6,
+        "max_mfe_R": 1
+      },
+      "mode": "paper",
+      "watch_only": true,
+      "risk_multiplier": 0.5,
+      "paper_log_only": true,
+      "paused_reason": "lab 2026-11-18: log signals only; realistic BT train half -0.148R, live paper SNAP/IRTC/TENB all losers"
+    },
+    "VWP": {
+      "name": "Big-Gainer VWAP Pullback & Reclaim",
+      "active": false,
+      "priority": 11,
+      "window_et": [
+        "09:45",
+        "14:30"
+      ],
+      "min_day_gain_pct": 3,
+      "min_big_gainer_pct": 10,
+      "max_day_gain_pct": 85,
+      "pullback_vwap_band": [
+        -0.015,
+        0.005
+      ],
+      "min_reclaim_vol_ratio": 1.2,
+      "min_close_pos": 0.6,
+      "be_trigger_r": 1.2,
+      "partial_target_r": 2,
+      "partial_fraction": 0.5,
+      "time_stop_bars": 8,
+      "max_cost_r": 0.35,
+      "trail": "5m_9ema",
+      "description": "Paused after 60-day walk-forward testing showed negative out-of-sample expectancy (-0.380R avg); kept inactive for tracking.",
+      "backtest": {
+        "trades": 164,
+        "wins": 32,
+        "losses": 132,
+        "win_rate_pct": 19.5,
+        "avg_R": -0.325,
+        "total_R": -53.26,
+        "max_drawdown_R": -58.18,
+        "profit_factor": 0.5,
+        "avg_mfe_R": 0.91,
+        "avg_mae_R": -0.88,
+        "train_trades": 106,
+        "train_avg_R": -0.431,
+        "oos_trades": 58,
+        "oos_avg_R": -0.13,
+        "walk_forward_pass": false,
+        "ev_flag": "negative"
+      },
+      "live": {
+        "closed_trades": 0,
+        "open_trades": 0,
+        "open_symbols": [],
+        "total_R": 0
+      },
+      "mode": "inactive"
+    },
+    "BIG_GAINER_FLAG": {
+      "name": "Robinhood 15-60% Top-Gainer Bull Flag Reclaim",
+      "active": false,
+      "priority": 5,
+      "window_et": [
+        "09:50",
+        "14:30"
+      ],
+      "min_price": 4.25,
+      "min_day_gain_pct": 11,
+      "max_day_gain_pct": 60,
+      "min_pb_bars": 2,
+      "max_pb_bars": 7,
+      "max_retrace_ratio": 0.38,
+      "min_close_pos": 0.55,
+      "min_break_vol_ratio": 1.25,
+      "be_trigger_r": 1,
+      "partial_target_r": 2,
+      "partial_fraction": 0.5,
+      "time_stop_bars": 8,
+      "max_cost_r": 0.28,
+      "require_jev_gate": true,
+      "trail": "5m_9ema",
+      "description": "Walk-forward PASS (+0.197R avg on 113-sym 60d, +0.231R Train / +0.135R OOS, 40.0% WR, PF 1.43): targets +11% to +60% top gainers after a 2-7 bar bull flag pullback retracing <=38% of morning impulse while holding VWAP, breaking flag high on >=1.25x volume with JEV dilution/trap gate.",
+      "backtest": {
+        "trades": 53,
+        "wins": 22,
+        "losses": 31,
+        "win_rate_pct": 41.5,
+        "avg_R": 0.146,
+        "total_R": 7.75,
+        "max_drawdown_R": -4.13,
+        "profit_factor": 1.43,
+        "avg_mfe_R": 1.08,
+        "avg_mae_R": -0.6,
+        "train_trades": 39,
+        "train_avg_R": 0.127,
+        "oos_trades": 14,
+        "oos_avg_R": 0.2,
+        "walk_forward_pass": true,
+        "ev_flag": "positive"
+      },
+      "live": {
+        "closed_trades": 0,
+        "open_trades": 0,
+        "open_symbols": [],
+        "total_R": 0,
+        "tier_trades": {
+          "exit_events": 3,
+          "symbols": [
+            "AEYE"
+          ],
+          "avg_R": -1.06,
+          "total_pnl_across_tiers": -7.23
+        }
+      },
+      "mode": "paused",
+      "paused": true,
+      "paused_reason": "research_2026-11-09: negative on unbiased gapper universe + live paper"
+    },
+    "POWER_HOUR_HOD": {
+      "name": "Late-Day High-of-Day Compression Squeeze",
+      "active": true,
+      "priority": 2,
+      "window_et": [
+        "13:30",
+        "15:25"
+      ],
+      "min_price": 4.5,
+      "min_day_gain_pct": 4,
+      "min_range_pos": 0.85,
+      "max_contraction_ratio": 0.92,
+      "stop_buffer": 0.997,
+      "min_risk_pct": 1.8,
+      "hod_break_ratio": 0.998,
+      "min_close_pos": 0.55,
+      "min_break_vol_ratio": 1.25,
+      "be_trigger_r": 0.9,
+      "partial_target_r": 1.8,
+      "partial_fraction": 0.5,
+      "time_stop_bars": 8,
+      "max_cost_r": 0.25,
+      "trail": "5m_9ema",
+      "description": "Walk-forward PASS (+0.166R avg on 113-sym 60d, +0.192R Train / +0.110R OOS, 44.0% WR, PF 1.56): afternoon/power-hour HOD squeeze (13:30-15:25 ET) on stocks in top 15% of daily range, up >=+4.0%, 9EMA >= VWAP, 3-bar range contraction breaking HOD on >=1.25x volume.",
+      "backtest": {
+        "trades": 25,
+        "wins": 13,
+        "losses": 12,
+        "win_rate_pct": 52,
+        "avg_R": 0.216,
+        "total_R": 5.41,
+        "max_drawdown_R": -2.98,
+        "profit_factor": 1.71,
+        "avg_mfe_R": 1.07,
+        "avg_mae_R": -0.52,
+        "train_trades": 15,
+        "train_avg_R": 0.247,
+        "oos_trades": 10,
+        "oos_avg_R": 0.17,
+        "walk_forward_pass": true,
+        "ev_flag": "positive"
+      },
+      "live": {
+        "closed_trades": 0,
+        "open_trades": 0,
+        "open_symbols": [],
+        "total_R": 0
+      },
+      "mode": "paper",
+      "watch_only": true,
+      "risk_multiplier": 0.5,
+      "paper_log_only": true,
+      "paused_reason": "lab 2026-11-25: log signals only; realistic-universe BT n=31 -0.101R PF 0.74 (train -0.351 n=18), live paper 4 closes -2.50R (PLBL -1.38, CPIX -1.05, PHAT -0.07, REPL 0.00)"
+    },
+    "AFT_2ND_LEG": {
+      "name": "Midday / Afternoon Second-Leg Consolidation Breakout",
+      "active": false,
+      "priority": 3,
+      "window_et": [
+        "11:30",
+        "15:15"
+      ],
+      "min_price": 4.5,
+      "min_day_gain_pct": 5.5,
+      "max_day_gain_pct": 40,
+      "min_box_bars": 4,
+      "max_box_bars": 10,
+      "max_box_width_pct": 1.5,
+      "max_dist_hod_pct": 1.2,
+      "min_close_pos": 0.6,
+      "min_break_vol_ratio": 1.6,
+      "require_hod_break": true,
+      "be_trigger_r": 0.9,
+      "partial_target_r": 2,
+      "partial_fraction": 0.5,
+      "time_stop_bars": 8,
+      "max_cost_r": 0.22,
+      "trail": "5m_9ema",
+      "description": "Walk-forward PASS (+0.108R avg on 113-sym 60d, +0.140R Train / +0.045R OOS, 59 trades, PF 1.34): midday/afternoon (11:30-15:15 ET) 4-10 bar tight consolidation box (width <=1.5%) within 1.2% of HOD above VWAP & 20EMA, breaking box high & HOD on >=1.6x volume with cost <=0.22R.",
+      "backtest": {
+        "trades": 44,
+        "wins": 16,
+        "losses": 28,
+        "win_rate_pct": 36.4,
+        "avg_R": 0.182,
+        "total_R": 8.02,
+        "max_drawdown_R": -2.91,
+        "profit_factor": 1.7,
+        "avg_mfe_R": 1.01,
+        "avg_mae_R": -0.44,
+        "train_trades": 27,
+        "train_avg_R": 0.168,
+        "oos_trades": 17,
+        "oos_avg_R": 0.205,
+        "walk_forward_pass": true,
+        "ev_flag": "positive"
+      },
+      "live": {
+        "closed_trades": 0,
+        "open_trades": 0,
+        "open_symbols": [],
+        "total_R": 0
+      },
+      "mode": "paused",
+      "paused": true,
+      "paused_reason": "research_2026-11-09: negative on unbiased gapper universe + live paper"
+    },
+    "VWAP_SPRING": {
+      "name": "Institutional Midday VWAP Undercut & Reclaim",
+      "active": false,
+      "priority": 10,
+      "window_et": [
+        "10:15",
+        "14:30"
+      ],
+      "min_price": 5.85,
+      "min_morn_gain_pct": 6.5,
+      "max_morn_gain_pct": 45,
+      "max_atr_undercut": 0.6,
+      "min_close_pos": 0.6,
+      "min_reclaim_vol_ratio": 1.35,
+      "be_trigger_r": 0.9,
+      "partial_target_r": 1.6,
+      "partial_fraction": 0.5,
+      "time_stop_bars": 8,
+      "max_cost_r": 0.25,
+      "trail": "5m_9ema",
+      "description": "Walk-forward PASS (+0.038R avg on 113-sym 60d, +0.026R Train / +0.093R OOS, 28 trades, PF 1.13): institutional midday VWAP test/undercut (within 0.6 ATR below VWAP after >=+6.5% morning drive) followed by immediate higher-low reclaim of VWAP & 9EMA on >=1.35x volume.",
+      "backtest": {
+        "trades": 25,
+        "wins": 9,
+        "losses": 16,
+        "win_rate_pct": 36,
+        "avg_R": 0.072,
+        "total_R": 1.81,
+        "max_drawdown_R": -3.45,
+        "profit_factor": 1.25,
+        "avg_mfe_R": 0.94,
+        "avg_mae_R": -0.55,
+        "train_trades": 21,
+        "train_avg_R": 0.049,
+        "oos_trades": 4,
+        "oos_avg_R": 0.198,
+        "walk_forward_pass": true,
+        "ev_flag": "positive"
+      },
+      "live": {
+        "closed_trades": 0,
+        "open_trades": 0,
+        "open_symbols": [],
+        "total_R": 0
+      },
+      "mode": "paused",
+      "paused": true,
+      "paused_reason": "research_2026-11-09: negative on unbiased gapper universe + live paper"
+    },
+    "EMA9_SURF": {
+      "name": "Power Trend 9-EMA Surf / Micro-Pullback",
+      "active": false,
+      "priority": 7,
+      "window_et": [
+        "10:00",
+        "14:45"
+      ],
+      "min_price": 4.5,
+      "min_day_gain_pct": 6.36,
+      "max_vwap_dist_pct": 3.68,
+      "max_day_gain_pct": 35,
+      "dip_pct": 0.35,
+      "max_pb_vol_mult": 0.75,
+      "min_close_pos": 0.6,
+      "be_trigger_r": 0.8,
+      "partial_target_r": 1.8,
+      "partial_fraction": 0.5,
+      "time_stop_bars": 6,
+      "max_cost_r": 0.22,
+      "trail": "5m_9ema",
+      "description": "Evaluated in Strategy Lab evolution (+0.067R overall, +0.900R OOS, but -0.409R Train on 22 trades); kept inactive until Train sample expectancy turns positive.",
+      "backtest": {
+        "trades": 25,
+        "wins": 9,
+        "losses": 16,
+        "win_rate_pct": 36,
+        "avg_R": 0.107,
+        "total_R": 2.68,
+        "max_drawdown_R": -3.57,
+        "profit_factor": 1.27,
+        "avg_mfe_R": 1.07,
+        "avg_mae_R": -0.57,
+        "train_trades": 15,
+        "train_avg_R": 0.036,
+        "oos_trades": 10,
+        "oos_avg_R": 0.215,
+        "walk_forward_pass": true,
+        "ev_flag": "positive"
+      },
+      "live": {
+        "closed_trades": 0,
+        "open_trades": 0,
+        "open_symbols": [],
+        "total_R": 0
+      },
+      "mode": "paused",
+      "paused": true,
+      "paused_reason": "research_2026-11-09: negative on unbiased gapper universe + live paper"
+    },
+    "PMH_BREAK_HOLD": {
+      "name": "Multi-Hour Base / Premarket-High Clean Breakout",
+      "active": false,
+      "priority": 12,
+      "window_et": [
+        "09:45",
+        "14:30"
+      ],
+      "min_price": 4.5,
+      "min_day_gain_pct": 2,
+      "min_base_bars": 3,
+      "max_base_depth_pct": 4,
+      "min_close_pos": 0.65,
+      "min_break_vol_ratio": 1.5,
+      "be_trigger_r": 0.9,
+      "partial_target_r": 1.8,
+      "partial_fraction": 0.5,
+      "time_stop_bars": 8,
+      "max_cost_r": 0.2,
+      "trail": "5m_9ema",
+      "description": "Evaluated in Strategy Lab evolution (-0.353R overall, -0.470R Train / +0.045R OOS on 22 trades); kept inactive due to negative Train expectancy.",
+      "backtest": {
+        "trades": 13,
+        "wins": 1,
+        "losses": 12,
+        "win_rate_pct": 7.7,
+        "avg_R": -0.731,
+        "total_R": -9.5,
+        "max_drawdown_R": -8.86,
+        "profit_factor": 0.1,
+        "avg_mfe_R": 0.49,
+        "avg_mae_R": -0.94,
+        "train_trades": 11,
+        "train_avg_R": -0.648,
+        "oos_trades": 2,
+        "oos_avg_R": -1.188,
+        "walk_forward_pass": false,
+        "ev_flag": "negative"
+      },
+      "live": {
+        "closed_trades": 0,
+        "open_trades": 0,
+        "open_symbols": [],
+        "total_R": 0
+      },
+      "mode": "inactive"
+    }
+  },
+  "lab_runs": {
+    "2026-11-02": {
+      "experiment": "lab_daily/lab_exp_20261102.py",
+      "results": "lab_daily/lab_exp_2026-11-02.json"
+    },
+    "2026-11-09": {
+      "pnl": {
+        "TIER_100": 1.05,
+        "TIER_200": 1.41,
+        "TIER_500": 12.91,
+        "options": 0,
+        "crypto": 0
+      },
+      "by_book_R": {
+        "EARNINGS_GAP_LONG": 9.17,
+        "GAP_FADE_SHORT": -1.59,
+        "HTF": -0.24,
+        "FPB_stale_carry": -2.1
+      },
+      "early_alerts_1m_iex_R": {
+        "STTK": 1,
+        "GENI": -0.21,
+        "IRWD": 0.5,
+        "MLYS_after_noon": -1
+      },
+      "premarket_idea_R": {
+        "NRG": 0.92
+      },
+      "param_changes": "none",
+      "code_changes": [
+        "stale_carry_guard",
+        "stop_fill_through_stop_uses_bid"
+      ],
+      "candidates_file": "/workspace/research/res_cand_2026-11-09.json",
+      "candidates_passed": 0
+    },
+    "2026-11-10": {
+      "pnl": {
+        "TIER_100": {
+          "stock": -0.35,
+          "options": 0,
+          "crypto": -2.28,
+          "total": -2.63
+        },
+        "TIER_200": {
+          "stock": -1.86,
+          "options": 0,
+          "crypto": -4.55,
+          "total": -6.41
+        },
+        "TIER_500": {
+          "stock": -6.72,
+          "options": 0,
+          "crypto": -11.38,
+          "total": -18.1
+        }
+      },
+      "by_book_R": {
+        "HTF_AMRC": -0.46,
+        "EARNINGS_GAP_LONG_ASX": -1.06,
+        "ZSCORE_SNAPBACK_XRP": -1,
+        "ZSCORE_SNAPBACK_AVAX": -1.36
+      },
+      "early_alerts_1m_iex_R": {
+        "NAMS": -1,
+        "COHU": -1,
+        "AMG": -1,
+        "KNTK": -0.29,
+        "GRNT_after_noon": 0.09,
+        "ATRO_after_noon": 1.3,
+        "KMPR_after_noon": -0.06,
+        "untriggered": [
+          "XNCR",
+          "VG",
+          "CF",
+          "VIA"
+        ]
+      },
+      "premarket_idea_R": {
+        "ONON_short": -0.23,
+        "RKLB_short": "not_triggered"
+      },
+      "failure_modes": [
+        "AVAX crypto stop filled 8.0956 vs 8.1614 stop (0.37R through-stop slippage from 15m polling)",
+        "pre-noon alerts 0/4 winners; AMG ran +1.89R MFE then stopped -1R",
+        "options: every trigger failed spread/budget gates (no trades)"
+      ],
+      "param_changes": "none (samples too small; within 2026-11-09 framework)",
+      "candidates_file": "/workspace/research/res_cand_2026-11-10.json",
+      "candidates_summary": "OR15/OR30 break long & breakdown short on gapper universe: none passed; best OR15_BREAK_LONG_eod rvol>=0.2 n=127 +0.076R PF1.25 tr+0.077 oos+0.073 late0.25 -0.14R"
+    },
+    "2026-11-16": {
+      "date": "2026-11-16",
+      "pnl": {
+        "stock": [
+          -17.93,
+          -35.86,
+          -89.71
+        ],
+        "options": [
+          0,
+          0,
+          0
+        ],
+        "crypto": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": "PENNY_RUNNER VIVK -1.16R (entry 0.3213 vs signal 0.315 = 0.15R chase, stop 0.2718 filled 0.2636 = -0.16R slip, 15:24 entry; flushed then closed 0.378). FFAI signal also stopped (not traded, day-lock after VIVK stop). ULCC early alert +0.38R to close (MFE 1.93R, 8.53 target missed). COIN short idea never triggered. Options: no quote source. Crypto: paused (keys missing). No parameter changes (single sample).",
+      "candidate": {
+        "name": "LOWPX_GAPPER_HOD_BREAK",
+        "file": "/workspace/research/res_cand_2026-11-16.json",
+        "passed": 0,
+        "best": "pc<=10, +10%, 1-bar stop, 1R-BE + 10m trail, pre-noon: n=37 +0.259R PF 1.44, train +0.82 / OOS -0.57, late -0.04 -> fail"
+      }
+    },
+    "2026-12-11": {
+      "rule_changes": "none; paused books stay paused, entry gates unchanged (<=0.15R past trigger, stops>=2%, no new longs after 12:00 ET except POWER_HOUR_HOD); live trading stays disabled",
+      "paper_fills_today": 0,
+      "log_only_grades": "HOD_COIL 1/4 (VLRS -1, LTGO -1, AGLT +0.51 close); HTF 1/3 (LUV -1, ALK -0.52, LTM +0.24); ODP 2/4 (UAL +1.5, AAL +1.5, TRLV -1, VSEC -0.11); POWER_HOUR_HOD JACK -1, TRLN +1.08, SEZL -0.31",
+      "watchlist": "RH short gated at 0.33R past (counterfactual +2R); GME short +1.46R at close (0.10R past, passed gate, log only); SFIX long 9.83R past (gated); EQNR 0.41R past (gated); PL never triggered",
+      "candidate": {
+        "name": "GAPDOWN_ORL_BREAK_SHORT",
+        "file": "/workspace/research/cand_2026-12-11.py",
+        "results": "/workspace/research/res_cand_2026-12-11.json",
+        "best": {
+          "params": "gap<=-4%, 30m OR, signal 09:45-13:00, 3% stop, 2R target",
+          "n": 64,
+          "wr": 54.7,
+          "avgR": 0.24,
+          "pf": 1.65,
+          "train_avgR": 0.112,
+          "train_n": 33,
+          "oos_avgR": 0.375,
+          "oos_n": 31,
+          "late025_avgR": 0.006
+        },
+        "status": "WATCH, not added: nominal pass but 1 effective variant of 96, only 18 sessions-days (Yahoo 5m 60d limit; Alpaca keys not loaded), fails 0.25R late test; re-test on full Alpaca gap-down universe (build_universe_down.py) when keys are restored"
+      },
+      "data_issue": "alpaca_headers() returned None this run; Alpaca data unavailable (crypto bot blocked by same since Nov 15)"
+    },
+    "2026-12-14": {
+      "rule_changes": "none; paused books stay paused, entry gates unchanged (<=0.15R past trigger, stops>=2%, no new longs after 12:00 ET except POWER_HOUR_HOD); live trading stays disabled",
+      "paper_fills_today": 0,
+      "log_only_grades": "POWER_HOUR_HOD 3/3 (UTI +0.89, OSG +1.8, AVLN +0.81); HOD_COIL 3/7 -0.5R (STDN/TMCI/BRVE +1.5; PRM/ASPE/ALMR/RAIL -1); ODP 1/6 -3.42R; HTF KODK -1",
+      "watchlist": "ORCL long gated 1.28R past (counterfactual -1R); RBLX idea never triggered (faded to 70.50)",
+      "candidate": {
+        "name": "AFTERNOON_HOD_COIL",
+        "file": "/workspace/research/cand_2026-12-14.py",
+        "results": "/workspace/research/res_cand_2026-12-14.json",
+        "variants": 192,
+        "sessions": 1511,
+        "passed": 0,
+        "max_n": 59,
+        "best_n40": {
+          "n": 44,
+          "avgR": -0.035,
+          "pf": 0.83,
+          "train_avgR": 0.021,
+          "train_n": 29,
+          "oos_avgR": -0.143,
+          "oos_n": 15,
+          "late025_avgR": -0.228
+        },
+        "status": "REJECTED: no variant reaches 60 trades, none with n>=40 is positive"
+      },
+      "data_issue": "Alpaca headers still None; crypto bot blocked since 2026-11-15"
+    },
+    "2026-12-16": {
+      "rule_changes": "none; paused books stay paused, entry gates unchanged (<=0.15R past trigger, stops>=2%, no new longs after 12:00 ET except POWER_HOUR_HOD); live trading stays disabled",
+      "paper_fills_today": 0,
+      "watchlist": "04:45 list all gated at open (openR STM 0.81, MU 1.18, NET 0.28, COIN short 0.19). Plan-price grades STM +2R (15:36), MU +2R (15:44), NET -1R (09:37), COIN +0.87R close; from actual open approx STM +0.66R, MU +0.38R, NET -1R, COIN +0.58R = +0.62R missed. 08:49 ideas: JBL triggered 15:39 +0.13R at close; XENE stopped -1R 13:01",
+      "log_only_grades": "ODP WOR +0.82R (close), TWST +1.5R; HTF WOR -1R; HOD_COIL WOR never triggered; POWER_HOUR_HOD FLNC -0.03R, FRVO -1R",
+      "candidate": {
+        "name": "CATALYST_VWAP_HOLD",
+        "file": "/workspace/research/cand_2026-12-16.py",
+        "results": "/workspace/research/res_cand_2026-12-16.json",
+        "variants": 108,
+        "sessions": 1511,
+        "passed": 0,
+        "best": {
+          "cfg": "10:00 check, rvol15>=0.3, news, VWAP stop, EOD exit",
+          "n": 76,
+          "avgR": 0.251,
+          "pf": 1.39,
+          "train_avgR": 0.475,
+          "train_n": 49,
+          "oos_avgR": -0.156,
+          "oos_n": 27,
+          "late025_avgR": 0
+        },
+        "status": "REJECTED: OOS negative, late-entry test 0R"
+      },
+      "data_issue": "crypto bot still blocked (Alpaca keys missing)"
+    },
+    "2026-12-18": {
+      "rule_changes": "none; paused books stay paused, entry gates unchanged (<=0.15R past trigger, stops>=2%, no new longs after 12:00 ET except POWER_HOUR_HOD); live trading stays disabled",
+      "paper_fills_today": 0,
+      "watchlist_0448": "MU short opened +0.50R past (gated; plan +2.0R target 10:03, MFE +2.52R before squeezing to 806.37); NKE short -0.24R at open, triggered 09:31, +1.57R close (MFE +1.63R); GILD long -0.26R at open, triggered 09:30, +0.23R close; BB short & NVO long never triggered",
+      "ideas_0855": "DRI long saved -1.0R by 09:40 gate (09:31 spike stopped 09:33; never triggered post-09:40); MU short gated at 09:40 (+0.54R past; plan MFE +1.98R missed target by $0.38 then closed -0.49R); NKE short gated at 09:40 (+0.86R past; plan +1.54R close)",
+      "log_only_grades": "Morning 1/6 (-3.34R): ODP 1/4 -1.34R (QBTS +0.25, NTSK -0.11, KMX -0.48, AESI -1.0), HTF 0/2 -2.0R (TENB -1.0, NTSK -1.0). Midday/Afternoon 5/6 (+6.49R): HOD_COIL 2/2 +3.0R (AMPX +1.5, TRVG +1.5), POWER_HOUR_HOD 3/4 +3.49R (IQMX +1.8, SIND +1.8, VOYG +0.89, TRVG -1.0 stopped in 3m)",
+      "candidate": {
+        "name": "VWAP_FLUSH_RECLAIM",
+        "file": "/workspace/research/cand_2026-12-18.py",
+        "results": "/workspace/research/res_cand_2026-12-18.json",
+        "passed": 0,
+        "total_variants": 36,
+        "late_ok": 0,
+        "best": "fl=3%, vm=1.2x, flush stop, mgd: n=155, WR 38.1%, -0.133R/trade, PF 0.66, MDD -25.04R (Train -0.212R / OOS -0.004R; +0.25R late -0.309R)"
+      }
+    },
+    "2026-12-21": {
+      "rule_changes": "none; paused books stay paused (BIG_GAINER_FLAG, FPB, ORB_TRL, VWAP_SPRING, EMA9_SURF, AFT_2ND_LEG, MOM), ODP log-only, entry gates unchanged (<=0.15R past trigger, stops>=2%, no new longs after 12:00 ET except POWER_HOUR_HOD); live trading stays disabled",
+      "paper_fills_today": 0,
+      "watchlist_0450": "5 ideas: ANT short hit +2.0R target 09:37 (MFE +4.17R) but gated at 09:40 (+2.25R past); ONDS long gated at 09:40 (+0.81R past; plan MFE +1.92R missed 2R by $0.01 then closed 0.00R); XPEV long triggered post-09:40, MFE +0.14R, closed -0.33R; QBTS long saved -1.0R by 09:40 gate (09:30 spike stopped 09:30, never triggered post-09:40); CRWV long never triggered (day hi 57.99 vs 58.25)",
+      "ideas_0855": "3 ideas: 0/3 fillable under gates \u2014 XPEV long (10.37) never triggered (hi 10.24, improved over 04:50 10.15); QBTS long (11.10) saved -1.0R by 09:40 gate (09:30 spike stopped 09:40, never triggered post-09:40); ANT short (150.10) hit +2.0R at 09:37 (MFE +3.95R) but gated at 09:40 (+2.15R past)",
+      "early_mom_alerts": "0 alerts fired (reported_2026-12-21.json tickers/reported empty); penny scanner delivered 21 penny_runner + 21 outlier alerts, 9 PMH_BREAK logged in penny_signal_log.csv and all 9 skipped by dilution/shelf/price/spread/PM-vol gates",
+      "log_only_grades": "3 distinct setups (11 rows): Morning ODP 0/1 -1.00R (SKIL 09:59 stopped 10:07, MFE +0.59R, closed 5.26); Afternoon POWER_HOUR_HOD 2/2 +2.63R (AGLT 14:21 hit +1.80R target 15:55, MFE +2.20R; LYNX 15:08 closed +0.83R, MFE +0.98R)",
+      "candidates": {
+        "file": "/workspace/research/cand_2026-12-21.py",
+        "results": "/workspace/research/res_cand_2026-12-21.json",
+        "universe": "gapper_universe.json (89 dates 2026-07-06..2026-11-06, 1511 sessions, 60/40 split 2026-09-18)",
+        "total_variants": 60,
+        "passed": 0,
+        "late_ok": 0,
+        "summary": {
+          "OPEN_DRIVE_FAILED_BREAK_SHORT": "0/18 passed (best: gap>=4%, all, tgt2: n=43, WR 27.9%, -0.399R, PF 0.39; Train -0.442R / OOS -0.350R)",
+          "MIDDAY_VWAP_REJECTION_SHORT": "0/18 passed (best: gap>=10%, >=6 bars<VWAP, eod: n=70, WR 32.9%, -0.062R, PF 0.91; Train -0.291R / OOS +0.553R)",
+          "AFTERNOON_CONSOLIDATION_BREAK_LONG": "0/24 passed (best: rng>=85%, box<=5%, vol>=1.8x, eod: n=199, WR 39.7%, -0.130R, PF 0.69; Train -0.140R / OOS -0.112R)"
+        }
+      }
+    },
+    "2026-12-22": {
+      "rule_changes": "none; paused books stay paused (BIG_GAINER_FLAG, FPB, ORB_TRL, VWAP_SPRING, EMA9_SURF, AFT_2ND_LEG, MOM), ODP log-only, entry gates unchanged (post-09:40 ET, <=0.15R past trigger, stops >=2%, no new longs after 12:00 ET except POWER_HOUR_HOD); live_trading_enabled stays false ([REDACTED ACCOUNT] in cash)",
+      "paper_fills_today": 3,
+      "paper_fills_summary": "ORP OXY long across all 3 tiers: TIER_100 -$0.01 (-0.01R, 09:57 @ 52.3142 -> 11:19 @ 52.3058), TIER_200 -$0.09 (-0.09R, 09:52 @ 52.3993 -> 11:19 @ 52.3058), TIER_500 -$0.28 (-0.09R, 09:52 @ 52.3993 -> 11:19 @ 52.3058). All exited cleanly via 8-bar (40m) time stop (mfe_R 0.08-0.16 < 0.50, price < 9EMA); OXY closed 52.38 (+0.02R EOD).",
+      "watchlist_0442": "5 semi shorts on China AI chip export curbs: MRVL (+2.00R tgt 12:25, gated @09:40 +0.64R), SNDK (MFE +1.43R, EOD +0.34R, gated +0.88R), AMD (MFE +1.55R, EOD +0.30R, gated +0.86R), ASML (EOD -0.26R, gated +0.26R), NVDA (only fill @12:00, EOD -0.15R, MFE +0.16R)",
+      "ideas_0900": "3 ideas: NVDA short (133.30) never triggered (low 133.89); AMRZ long (46.05) never triggered (hi 45.67, stopped 44.95 at 12:00 \u2014 saved -1.00R); OXY long (52.35) only fill (time-stop scratch -0.01R/-0.09R)",
+      "early_mom_alerts": "0 standard tickers alerts (reported_2026-12-22.json tickers/reported empty); 21 penny_runner + 12 outlier alerts delivered; 18 PMH_BREAK penny signals logged, all 18 skipped by dilution/shelf/reverse-split/spread/PM-vol gates",
+      "log_only_signals": "Morning ODP 3/3 (+3.57R): MP +1.50R tgt, FLO +1.50R tgt, KODK +0.57R EOD; HTF 1/1: FLO +1.50R tgt. Afternoon HOD_COIL/POWER_HOUR_HOD 0/3 (-3.00R): VRA HOD_COIL -1.00R (stop width 1.36% < 2% gate), VRA PH_HOD -1.00R, MP PH_HOD -1.00R (chased exact HOD 42.44). Hygiene bug: POWER_HOUR_HOD logged AGLT 5x at 09:03 ET on stale prior-day bars.",
+      "candidate_research": "Tested 3 archetypes (64 variants, 52 with n>=60) in /workspace/research/cand_2026-12-22.py on gapper_universe.json (89 dates, 1,511 sessions, split 2026-09-18): MIDDAY_VWAP_BREAKDOWN_SHORT (0/24 passed; best n=175 avgR -0.022 PF 0.96, TR +0.067 / OOS -0.163), RED_TO_GREEN_OPEN_RECLAIM_LONG (0/16 passed; best n=100 avgR -0.111 PF 0.74, TR -0.204 / OOS +0.054), LOWER_HIGH_SWING_BREAKDOWN_SHORT (0/24 passed; best n=689 avgR -0.216 PF 0.63, TR -0.191 / OOS -0.258). 0 promoted.",
+      "hygiene_notes": [
+        "OXY idea stop was 1.91% ($52.35/$51.35) vs >=2% stop gate (TIER_100 auto-adjusted to 2.00% at $51.2679; TIER_200/500 kept $51.35).",
+        "POWER_HOUR_HOD logged AGLT at 09:03 ET (pre-market) on stale prior-session bars; needs RTH session-date + >=13:30 ET guard.",
+        "HOD_COIL VRA signal had 1.36% stop width (<2% minimum stop gate).",
+        "Crypto paper bot still stalled since 2026-11-14 (missing ALPACA_API_KEY/ALPACA_SECRET_KEY in crypto_bot .env)."
+      ]
+    },
+    "2026-12-23": {
+      "rule_changes": "none; paused books stay paused (BIG_GAINER_FLAG, FPB, ORB_TRL, VWAP_SPRING, EMA9_SURF, AFT_2ND_LEG, MOM), ODP log-only, entry gates unchanged (post-09:40 ET, <=0.15R past trigger, stops >=2%, no new longs after 12:00 ET except POWER_HOUR_HOD); live_trading_enabled stays false ([REDACTED ACCOUNT] in cash). Backup: lab_daily/strategy_lab.json.bak_20261223_pre",
+      "paper_fills_today": 2,
+      "paper_fills_summary": "ORP MP long on TIER_200 (1 sh) and TIER_500 (4 sh), entered 09:51 @ 43.6327 (-0.07R below the 43.80 ideas trigger), stop 41.55 (5.14%... risk 2.08/sh). Exited 10:29 @ 42.9128 by the 8-bar (40m) time stop (mfe_R 0.31 < 0.50, price 42.95 < 9EMA 43.10): TIER_200 -$0.72, TIER_500 -$2.88 (-0.35R). TIER_100 sized 0 sh (0.88 fractional) so no trade. Post-exit MP trended to 45.39 (+0.84R MFE) by 14:35, then fell to 39.10 at 15:53 through the 41.55 stop, so holding to EOD would have been about -1R.",
+      "watchlist_0443": "5 ideas: MP long 43.45 (touched 09:47, gated sim +0.34R at 15:50 flatten, MFE +1.76R, low 42.39 = -0.96R); USAR long 5.96 (already +1.46R past trigger at 09:40 -> GATED; hypothetical chase +0.56R at 15:50); TSM short 338.40, OXY short 50.90, KBH short 37.30 never triggered (lows 338.97 / 51.64 / 38.55).",
+      "ideas_0900": "2 ideas: CMPS long 12.18 never triggered (day high 11.505; low 10.70 broke the 11.52 stop, so the trigger saved about -1R); MP long 43.80 filled 09:51 @ 43.6327, time-stop -0.35R.",
+      "early_mom_alerts": "0 standard tickers alerts; 17 penny alerts delivered (10 PMH_BREAK + 7 GAP_FLAG) and 8 outlier alerts. 11 PMH_BREAK penny signals logged, all 11 skipped by dilution/shelf/reverse-split/spread/PM-volume gates. Hypothetical PMH_BREAK outcomes on 1m bars: 7 stopped (-1R), AREC -0.70R EOD, CELU +0.99R EOD, VRAX +0.59R EOD.",
+      "log_only_signals": "31 rows / 6 distinct setups: ODP SMDS -1.00R (stop 1.29% < 2% gate); HTF SA +1.50R target 15:22; HTF METC -1.00R; HOD_COIL PLAY -0.17R EOD; HOD_COIL METC -1.05R (stop 1.40% < 2%); POWER_HOUR_HOD PLAY -1.00R (stop 1.78% < 2%).",
+      "candidate_research": "Tested 3 archetypes (88 variants, 80 with n>=60) in /workspace/research/cand_2026-12-23.py on gapper_universe.json (89 dates, 1,511 sessions, split 2026-09-18): ORB15_BREAKOUT_LONG (0/48 passed; best [4.0, 'orl', 'eod', False] n=345 avgR -0.004 PF 0.99, TR -0.040 / OOS +0.054); ASCENDING_BASE_BREAKOUT_LONG (0/16 passed; best [8.0, 0.01, 'tgt15'] n=252 avgR -0.060 PF 0.86, TR -0.117 / OOS +0.019); OPEN_PRICE_LOSS_SHORT (0/24 passed; best [4.0, False, 'eod'] n=299 avgR -0.128 PF 0.77, TR -0.085 / OOS -0.217). 0 promoted.",
+      "next_session": "2026-12-24 is a HALF DAY (Christmas Eve): open 09:30, close 13:00 ET, flatten 12:50 ET. 2026-12-25 closed (Christmas). Next full session 2026-12-28.",
+      "hygiene_notes": [
+        "MP and USAR 5m/1m bars show a sharp drop at 15:51 ET (MP 43.81 -> 39.0 low 38.79); flatten at 15:50 avoids it, but any EOD-hold logic must not use post-15:50 prices.",
+        "Log-only stops under the 2% minimum persist: ODP SMDS 1.29%, HOD_COIL METC 1.40%, POWER_HOUR_HOD PLAY 1.78%.",
+        "Duplicate log-only rows persist (POWER_HOUR_HOD PLAY x8, HTF SA x7, HOD_COIL PLAY x7).",
+        "Crypto paper bot still stalled since 2026-11-14 (missing ALPACA_API_KEY/ALPACA_SECRET_KEY in crypto_bot .env); Alpaca keys also absent for scan data today, so grading used Yahoo Finance intraday bars."
+      ]
+    },
+    "2026-12-24": {
+      "rule_changes": "none; paused books stay paused (BIG_GAINER_FLAG, FPB, ORB_TRL, VWAP_SPRING, EMA9_SURF, AFT_2ND_LEG, MOM), ODP log-only, entry gates unchanged (post-09:40 ET, <=0.15R past trigger, stops >=2%, no new longs after 12:00 ET except POWER_HOUR_HOD); live_trading_enabled stays false ([REDACTED ACCOUNT] in cash). Backup: lab_daily/strategy_lab.json.bak_20261224_pre",
+      "session_calendar": "Christmas Eve half day: 09:30-13:00 ET, flatten 12:50 ET; Fri 2026-12-25 closed; next full session Mon 2026-12-28.",
+      "paper_fills_today": 2,
+      "paper_fills_summary": "ORP MSTR long on TIER_200 (1 sh) and TIER_500 (3 sh), entered 09:52 @ 64.3682 (+0.01R past 64.35 ideas entry / +0.03R past 64.32 PMH), stop 62.95 (2.20%, risk $1.4182/sh). At 10:12 (price 65.90, +1.10R) stop moved to BE 64.3682. At 10:22 exited @ 64.2706 (-0.069R / -0.07R w/ 1-spread slippage): TIER_200 -$0.10, TIER_500 -$0.29. TIER_100 had 0 trades. Audit vs Yahoo 1m bars: post-10:12 Yahoo 1m low was 64.42 (10:19) and 64.39 (10:48) \u2014 never <= 64.3682 \u2014 indicating bid/spread-tick stop trigger; MSTR later hit 66.325 (11:40, +1.38R) and flattened 12:50 @ 65.91 (+1.09R). Also flagged BE-trigger mismatch: strategy_lab.json trail_be_trigger_r=1.2 vs live ORP move at +1.0R.",
+      "watchlist_0442": "4 ideas: WYFI short 7.94 (opened 7.28 at 09:40, +1.37R past -> GATED; hypothetical 7.92 entry -0.50R at 12:50, 7.28 chase -0.79R); MSTR long 63.61 (1st touch 09:42 -0.01R; +1.61R at 12:50, MFE +1.91R); COIN long 101.12 (1st touch 09:42 -0.10R; +0.26R at 12:50, MFE +0.84R); HOOD long 77.49 never triggered (post-09:40 high <77.49).",
+      "ideas_0859": "3 ideas: MSTR long 64.35 (filled 09:52 @ 64.3682, exited BE -0.07R; no-BE hold +1.11R from 64.35 / +1.09R from fill at 12:50); WYFI short 7.50 (opened 7.28 at 09:40, +0.60R past -> GATED; hypothetical stop 7.92 at 10:05 = -1.00R, 12:50 = -1.57R); MP short 37.35 (1st touch 09:48; stopped 38.40 at 09:59 = -1.00R, 12:50 = -3.33R).",
+      "early_mom_alerts": "0 standard tickers alerts; 17 penny alerts delivered (8 PMH_BREAK + 9 GAP_FLAG) and 17 outlier alerts. 8 PMH_BREAK rows logged in penny_signal_log.csv (7 distinct symbols; DDC also skipped in reported_2026-12-24.json for tender offer / fixed-price deal). All skipped by gates (dilution/shelf/warrant/reverse-split/spread/PM-volume/price-band/halt-feed). Hypothetical PMH_BREAK outcomes on 1m bars flattened 12:50: 4 stopped at -1.00R (FOFO, HIHO, SOC, TOPP), NCPL -0.06R, FRMI +0.48R, DDC +0.84R, HCWB +1.58R -> net -1.16R.",
+      "log_only_signals": "33 rows / 7 distinct setups (flattened 12:50): ODP AGLT +0.62R (x7); ODP PLAY -0.39R (x6); ODP HSAI -1.00R stop 10:39 (x2, stop 0.76% < 2% gate); HTF MSTR +0.60R (x6); HOD_COIL GMRS +0.32R (x4, stop 1.48% < 2% gate); HOD_COIL CXM -1.00R stop 12:32 (x1); HOD_COIL IREN -0.15R (x7). Net -1.01R across 7 distinct setups.",
+      "candidate_research": "Tested 3 fresh archetypes (104 variants, 52 w/ n>=60) in /workspace/research/cand_2026-12-24.py (results: res_cand_2026-12-24.json) on gapper_universe.json (89 dates 2026-07-06 to 2026-11-06, 1,511 sessions, 60/40 split 2026-09-18, next-bar-open, bt_engine.per_side costs, stop 2-8%, <=0.15R chase gate, longs <12:00 ET, flatten 15:50 ET): EMA20_PULLBACK_LONG (0/32 passed; best [4,'news',0.005,'eod'] n=94 wr=38.3% avgR=-0.002 PF=1.00, TR=-0.103 / OOS=+0.154); VOL_CLIMAX_REVERSAL_SHORT (0/36 passed, 0 w/ n>=60); EMA9_20_BEAR_CROSS_SHORT (0/36 passed; best [4,'low_rvol','eod'] n=114 wr=48.2% avgR=+0.105 PF=1.23, TR=+0.153 / OOS=+0.040; [4,'no_news','eod'] n=64 avgR=+0.101 PF=1.23, TR=+0.026 / OOS=+0.253). Diagnostic +0.25R late-entry stress test on EMA9_20_BEAR_CROSS_SHORT [4,'low_rvol','eod'] collapsed to avgR=-0.238 PF=0.57 (n=148, TR=-0.207, OOS=-0.279). 0 promoted.",
+      "next_session": "Fri 2026-12-25 closed (Christmas). Next trading day: Mon 2026-12-28 (full session 09:30-16:00 ET, flatten 15:50 ET).",
+      "hygiene_notes": [
+        "Brief halt-feed outage ~09:33-09:34 ET: HIHO and SOC logged halt_feed_ok=False ('halt feed unavailable - treat as unknown', skipped fail-closed). Earlier (09:30-09:31) and later (09:44-10:04) alerts showed halt_feed_ok=True.",
+        "MSTR BE stop discrepancy: tier_trades.csv recorded BE stop hit at 10:22 (fill 64.2706 w/ 1-spread slippage) after 10:12 move to 64.3682 (+1.0R), but Yahoo 1m low post-10:12 was 64.42 (10:19) / 64.39 (10:48). Also trail_be_trigger_r=1.2 in strategy_lab.json vs +1.0R used by ORP.",
+        "Half-day scheduling leak: tier_books.json updated_at=15:57 ET despite 13:00 ET half-day close, and GAP_FLAG alerts BQ (12:53) & RFL (12:57) fired after the 12:50 ET flatten time (alert-only). penny_runner_book.json correctly stopped at 13:02 ET.",
+        "Log-only stops under 2% minimum persist: ODP HSAI (0.76%), HOD_COIL GMRS (1.48%). Duplicate log-only rows persist (33 rows -> 7 distinct).",
+        "PM volume unavailable (fail closed) on Yahoo 1m feed blocked FRMI, HIHO, HCWB, NCPL in penny book.",
+        "Crypto paper bot still stalled since 2026-11-14 (2026-11-15T01:26:10Z, missing ALPACA_API_KEY/ALPACA_SECRET_KEY in crypto_bot .env); Alpaca keys absent for scan data and Robinhood connector signed out, so grading used Yahoo Finance 1m bars."
+      ]
+    },
+    "2026-12-28": {
+      "rule_changes": "none; paused books stay paused (BIG_GAINER_FLAG, FPB, ORB_TRL, VWAP_SPRING, EMA9_SURF, AFT_2ND_LEG, MOM), ODP log-only, entry gates unchanged (post-09:40 ET, <=0.15R past trigger, stops >=2%, no new longs after 12:00 ET except POWER_HOUR_HOD); live_trading_enabled stays false (account [REDACTED ACCOUNT] in cash). Backup: lab_daily/strategy_lab.json.bak_20261228_pre",
+      "session_calendar": "Full session Mon 2026-12-28: 09:30-16:00 ET, flatten 15:50 ET; previous trading day Thu 2026-12-24 (half day); next trading day Tue 2026-12-29.",
+      "paper_fills_today": 0,
+      "paper_fills_summary": "No paper fills in any book today: tier books daily_realized_pnl 0.0 on all three tiers (tier_trades.csv / paper_trades.csv / trade_journal.csv have no 2026-12-25..28 rows), gap books traded_today empty, penny entries_today empty, paper options last log 2026-12-11, crypto bot stalled.",
+      "watchlist_0450": "5 ideas: MSTR short 62.45 (trig 62.52; 1st touch 11:14-11:15, +0.05R past; stopped 63.75 at 15:02 = -1.00R, MFE +0.16R); COIN short 96.60 (trig 96.69) never triggered (post-09:40 low 96.86); NVDA short 137.40 (trig 137.50) never triggered (low 137.83); RTX long 215.90 (trig 215.80) never triggered (high 212.49); LMT long 636.40 (trig 636.20) never triggered (high 634.54).",
+      "ideas_0857": "2 ideas: SMCI short 25.80 (5m close < 25.84) never triggered (min 5m close 26.495, day low 26.442); MU short 712.00 (5m close < 712.67) never triggered (min 5m close 734.695). Both rallied (SMCI 26.58, MU 745.27 at 15:50), so no-trigger avoided losses.",
+      "early_mom_alerts": "0 standard tickers alerts; 8 penny alerts delivered (1 PMH_BREAK COOT + 7 GAP_FLAG) and 13 outlier alerts. COOT PMH_BREAK 09:49 px 1.895 stop 1.47 (22.4%) skipped for 424B3/F-3/424B5 dilution; hypothetical -0.58R at 15:50 (MFE +0.18R). GAP_FLAG alert->15:50: COOT +5.4%, BDAI -3.1%, SPPL -10.1%, UCAR +6.8%, CTW +4.5%, BODI -1.7%, RFL -2.9%.",
+      "log_only_signals": "29 rows / 8 distinct setups (flattened 15:50): ODP DLTR -1.00R stop 12:21 (stop 1.41% < 2%); ODP ANF -1.00R stop 15:46 (1.88% < 2%); ODP BOOT -0.20R; HOD_COIL ANGX -1.00R stop 11:35; HOD_COIL FUBO +1.50R target 12:06 (1.76% < 2%); POWER_HOUR_HOD BALY -1.00R stop 15:45 (MFE +0.97R); HOD_COIL BALY -1.00R stop 15:45 (1.97% < 2%, after 12:00); POWER_HOUR_HOD PLBL +0.45R. Net -3.25R across 8 distinct setups.",
+      "candidate_research": "Tested 3 fresh archetypes (96 variants, 88 w/ n>=60) in /workspace/research/cand_2026-12-28.py (results res_cand_2026-12-28.json) on gapper_universe.json cached Alpaca 5m (89 dates 2026-07-06 to 2026-11-06, 1,511 sessions, split 2026-09-18): BULL_FLAG_BREAK_LONG best [4,5.0,0.38,'tgt15'] n=67 avgR=-0.062 PF=0.90 TR=-0.123 OOS=+0.040; DOUBLE_BOTTOM_LONG best [8,2.0,'above_vwap','tgt15'] n=221 avgR=-0.119 PF=0.76 TR=-0.141 OOS=-0.085; BEAR_FLAG_BREAK_SHORT best [8,4.0,0.38,'tgt20'] n=208 avgR=-0.134 PF=0.79 TR=-0.043 OOS=-0.303. 0/96 passed; no paper book added.",
+      "next_session": "Tue 2026-12-29 full session 09:30-16:00 ET, flatten 15:50 ET.",
+      "hygiene_notes": [
+        "Log-only stops under 2% persist: ODP DLTR 1.41%, ODP ANF 1.88%, HOD_COIL FUBO 1.76%, HOD_COIL BALY 1.97%. Duplicate log-only rows persist (29 rows -> 8 distinct).",
+        "Afternoon BALY HOD signals (13:53 POWER_HOUR_HOD, 13:59 HOD_COIL) reached MFE +0.97R/+1.27R then stopped at 15:45.",
+        "Crypto paper bot still stalled since 2026-11-14 (missing ALPACA_API_KEY/ALPACA_SECRET_KEY); Alpaca keys absent, grading used Yahoo Finance 1m bars."
+      ]
+    },
+    "2026-12-29": {
+      "rule_changes": "none; paused books stay paused (BIG_GAINER_FLAG, FPB, ORB_TRL, VWAP_SPRING, EMA9_SURF, AFT_2ND_LEG, MOM), ODP log-only, entry gates unchanged (post-09:40 ET, <=0.15R past trigger, stops >=2%, no new longs after 12:00 ET except POWER_HOUR_HOD); live_trading_enabled stays false (account [REDACTED ACCOUNT] in cash). Backup: lab_daily/strategy_lab.json.bak_20261229_pre",
+      "session_calendar": "Full session Tue 2026-12-29: 09:30-16:00 ET, flatten 15:50 ET; previous trading day Mon 2026-12-28; next trading day Wed 2026-12-30.",
+      "paper_fills_today": 0,
+      "paper_fills_summary": "No paper fills in any book: tier books daily_realized_pnl 0.0 (no 2026-12-29 rows in tier_trades/paper_trades/trade_journal), gap books traded_today empty, penny entries_today empty (SNTI/NCPL PMH_BREAK skipped: dilution; NCPL also halt feed down), paper_options only 4 SKIP rows added today (running -96), crypto bot still stalled since 2026-11-14 (missing Alpaca keys).",
+      "watchlist_0445": "3 longs: XRX (5m close > PMH 2.09) never triggered (opened 1.91, post-09:40 high 1.72, 15:50 1.55); CRML (break 3.85) gapped through at open (3.70 open, 4.235 at 09:40 = 1.21R past entry 3.86) -> blocked by 0.15R chase gate; planned-entry hypothetical +1.10R at 15:50 (MFE +2.16R, high 4.53 10:30); AGLT (5m close > 16.90) never triggered (opened 16.335, post-09:40 high 15.85, 15:50 14.735).",
+      "ideas_0853": "3 ideas: CRML long 3.86 first 5m close >3.85 after 09:40 = 4.19 (09:45 close, 0.89R past) -> chase gate; hypothetical planned entry +0.92R at 15:50; MSTR short 62.20 (stop 64.25) - price traded 64.35 at 09:45 (above stop) before the 11:09 trigger, so invalidated; hypothetical +0.05R (MFE +0.44R); XRX long 2.16 never triggered.",
+      "early_mom_alerts": "8 penny alerts (2 PMH_BREAK + 6 GAP_FLAG) and 15 outlier alerts. SNTI PMH 09:35 1.91 stop 1.65 skipped (S-3/424B5 dilution) - hypothetical stop 10:01 -1.00R; NCPL PMH 10:26 0.6101 stop 0.5067 skipped (halt feed down, shelf, prior close <$1) - hypothetical stop 12:06 -1.00R. GAP_FLAG alert->15:50: AUC +6.2%, YDDL -0.7%, SNTI +2.3%, WTF +37.1%, CSAI +4.9%, LNKS (15:58, after flatten) n/a.",
+      "log_only_signals": "17 rows / 6 distinct setups (flatten 15:50): ODP RGTI -1.00R stop 10:25 (1.92% <2%, MFE +1.14R); ODP QBTS -1.00R stop 10:24 (MFE +1.09R); HTF NLST -1.00R stop 11:53 (1.44% <2%); ODP DNA +0.72R; HOD_COIL IAM -1.00R stop 12:06 (1.21% <2%, MFE +1.27R); POWER_HOUR_HOD SKIL +1.69R at 15:50. Net -2.59R.",
+      "candidate_research": "Tested 1 fresh archetype IGNITION_BAR_HOLD_BREAK_LONG (64 variants after one documented grid widening; first 32-variant pass had n=0) in /workspace/research/cand_2026-12-29.py (res_cand_2026-12-29.json) on gapper_universe.json cached Alpaca 5m (89 dates 2026-07-06..2026-11-06, 1,511 sessions, split 2026-09-18). Max n=11 (<60): [4,1.5,0.38,'ign_low','eod'] WR 27.3% avgR -0.117 PF 0.79 TR -0.613 (n=7) OOS +0.750 (n=4). 0/64 passed (no variant reached n>=60); no paper book added.",
+      "next_session": "Wed 2026-12-30 (verify with market_calendar.py --check)."
+    },
+    "2026-12-30": {
+      "rule_changes": "none; paused books stay paused (BIG_GAINER_FLAG, FPB, ORB_TRL, VWAP_SPRING, EMA9_SURF, AFT_2ND_LEG, MOM), ODP log-only, entry gates unchanged (post-09:40 ET, <=0.15R past trigger, stops >=2%, no new longs after 12:00 ET except POWER_HOUR_HOD); live_trading_enabled stays false (account [REDACTED ACCOUNT] in cash). Backup: lab_daily/strategy_lab.json.bak_20261231_pre",
+      "session_calendar": "Full session Wed 2026-12-30: 09:30-16:00 ET, flatten 15:50 ET; previous trading day Tue 2026-12-29; next trading day Thu 2026-12-31.",
+      "paper_fills_today": 2,
+      "paper_fills_summary": "One distinct trade, NRG ORP long, 1 share each in $200 and $500 tiers: bought 09:45 ET at 111.9539, stopped 10:22 ET at 109.4878 (stop 109.7148), -2.47 USD / -1.101R each. $100 tier no trade. Gap, penny, options, crypto: no trades.",
+      "watchlist_0455": "5 longs: PANW, CRWD, OKTA, S all first confirmed at 09:45 ET, 0.55R to 1.60R past planned entry, blocked by chase gate. CRML never triggered.",
+      "ideas_0859": "3 ideas: S stopped/exceeded chase gate (+1.49R at 09:45 close 39.49); OKTA +1.24R (260.30); NRG never closed a post-09:40 5m bar above 111.99 on Yahoo 1m, but ORP entered on session high.",
+      "early_mom_alerts": "0 standard early-momentum alerts; 9 penny alerts (1 PMH_BREAK + 8 GAP_FLAG) and 23 outlier alerts. DFLI PMH_BREAK skipped for halt feed/dilution/reverse split; hypothetical +79.9% at 15:50 from alert price. GAP_FLAG: 2 of 8 up at 15:50 (DFLI, CYCU), 6 down.",
+      "log_only_signals": "75 rows / 17 distinct setups; gross hypothetical net -5.72R. ODP -4.01R (9), HTF -0.72R (6), HOD_COIL -1.00R (1), POWER_HOUR_HOD +0.01R (1). 7 setups had stops <2%.",
+      "candidate_research": "Tested PEER_LAGGARD_SHORT and PEER_LEADER_LONG (48 variants each) in /workspace/research/cand_2026-12-30.py. Best short [11:00,4pp,5%,be12_tgt20_tr]: n=143, +0.072R, PF 1.17, TR +0.074, OOS +0.070. Best long [11:00,4pp,5%,tgt20]: n=127, +0.094R, PF 1.32, TR +0.085, OOS +0.105. 0/96 passed; no paper book added.",
+      "next_session": "Thu 2026-12-31 (verify with market_calendar.py --check)."
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# Penny runner — 2026-12-01 review plan, as applied (PAPER only)
+
+Rahul approved the outside review's plan ("Yes, apply the whole plan"). LIVE_TRADING_ENABLED stays False everywhere. No orders,
+no Robinhood changes, no data purchase, and no automated-vs-manual decision (both left to Rahul).
+
+| # | Item | Where | Status |
+|---|---|---|---|
+| 1 | Sizing: shares = floor(0.5% equity / (entry − stop)); one share is allowed if it risks ≤ 1%, otherwise the trade is skipped. Capped at 25% of equity and 1% of the last-5-min $ volume. Skips are logged with a reason. | `lib/penny_review.size_shares`, `_paper_enter`, `run_day` (P.sizing="review") | live |
+| 2 | Fail closed: halt feed down/unknown → no entry (the alert still goes out, marked "halt feed down, no entry"). Hard vetoes: SEC tender/deal price (existing filter), S-1/F-1/424B* ≤ 30 days, S-3/F-3 shelf filed ≤ 3 years and not withdrawn, 424B5/424B3 ≤ 12 months (ATM/takedown), ATM / warrant-inducement / pre-funded-warrant / reverse-split language in an 8-K/6-K ≤ 10 days, reverse split ≤ 90 days (Yahoo splits), active SEC-suspension halt, SEC lookup failure. Flags only: no-news move, social promo (no source). | `penny_review.vetoes`, `sec_filing_vetoes` | live |
+| 3 | Universe: listed, prior close $1–$10, open gap ≥ 15%, premarket $ volume ≥ $1M (nasdaq.com premarket share volume × premarket LOW, a lower bound), spread ≤ 1% at the signal. Missing quote / premarket data → no entry. Because PMH_BREAK is frozen at prior close $0.10–$2, the effective entry band is $1–$2. | `universe_check`, `get_quote`, `premarket` | live |
+| 4 | PMH_BREAK frozen (`FROZEN_RULES_PMH_BREAK_2026-12-01.md`, source hash tested). `research` no longer rewrites live_config; it writes `review/research_proposal_<day>.json` and adds its rows to `review/trial_counter.json` (starts 921 + 11 = 932). Hypotheses: `review/hypotheses.csv`. GAP_PMH moved to alert-only (H-002). | live_config `frozen`, `research()` | live |
+| 5 | Pessimistic fills (`fill_mode` "pess"): entry = live ask + 5 bp size cost (backtest: max(trigger, open) + half the proxy spread), tick-rounded up, never capped at the bar high; +50/+100% limits fill only if the bar trades ≥ 1 tick through with volume; stops = min(stop, next trade/open incl. LULD reopen) − half spread; market/EOD sells − half spread; sale fees (SEC $27.80/M + FINRA TAF $0.000166/sh, rounded up to the cent; conservative assumptions — verify the current rates). No quotes in history → spread PROXY by price: < $1 2.64%, $1–3 2.34%, $3–10 1.75% (review's SEC figures), labelled proxy. | `entry_fill/exit_fill/step` | live + research |
+| 6 | Loss limits: one-loss daily lockout kept; weekly −3R stop (ISO week); program stop at 15% drawdown from the tier's peak (peak tracking starts at the 2026-12-01 reconciled equity). | `entry_block`, `record_close` | live |
+| 7 | Signal log: every book signal that reaches the entry step → `/workspace/trading/penny_signal_log.csv` (bid/ask/size, spread, source, premarket volume, 5-min $ volume, halt feed, vetoes, unchecked, flags, decision, qty per tier, fill, signal-to-fill seconds). Quote source: Alpaca IEX if keys exist (none on the box), else nasdaq.com real-time quote, sanity-checked (crossed or out-of-range quotes are rejected; Yahoo bid/ask was too unreliable to use). | `log_signal`, `_review_gate` | live |
+| 8 | Go-live gates replaced by the review's checklist + 20-trade paper-vs-backtest check (flags > 0.2R). | `review/gate_check.py` → `review/gate_check_latest.json` | script |
+| 9 | Cash reconciled to the cent from `penny_runner_trades.csv` (drift was rounding: unrounded fills in the book vs 4-dp CSV prices). New positions use a cents ledger (cash = start + realized exactly when flat). | `review/reconcile_book.py`, book `reconciliations` | done |
+| 10 | Tests: `tests/test_penny_review_2026_12_01.py` (19); `tests/test_penny_fills_fast.py` runs the pre-review mechanics on a legacy config copy. | | |
+
+Re-run of past PMH_BREAK trades: `review/rerun_2026-12-01.py` → `review/rerun_2026-12-01.json`, `review/rerun_trades_2026-12-01.csv`.
+Backups: `*.bak_2026-12-01_review` (penny_runner.py, live_config.json, README.md, tests/test_penny_fills_fast.py,
+trading/penny_runner_book.json (+ `_preswap`), trading/penny_runner_trades.csv).
+Rollback: copy the `.bak_2026-12-01_review` files back (or set live_config `review_plan.enabled` false and `rules.fill_mode` "bar", `rules.sizing` "full").
